@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. Humans should read `RE
 
 ## Project Overview
 
-**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for MLB, NFL, NHL, and college football (NCAAF).
+**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for MLB, NFL, NBA, NHL, and college football (NCAAF).
 
 - Production: static files generated into `public/` and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - Local: `server.js` serves the same frontend plus live `/api/*` endpoints.
@@ -86,7 +86,7 @@ Market normalization lives in `normalizeMarket` / `isPlayerProp` (`src/consensus
 - **Confidence scoring** is `sourceCount * 200 + pickCount * 10 + 50 if recent`. Cross-source agreement is deliberately dominant; do not change weights without updating the doc comment on `buildConsensus` and its tests.
 - **Covers filtering:** `isTodayExpertPick` keeps only human-analyst Covers picks published on the current Eastern day. Unknown `made` formats are kept on purpose so a markup change does not silently drop the source.
 - **Sport pages are derived, not hand-written.** `public/nfl/`, `public/ncaaf/` (and other non-MLB sport pages) are generated from `public/index.html` by `patchSportPageHtml`. Edit `public/index.html` or `src/sportPageHtml.js`, never the generated copies. If you add markup that contains relative `href`/`src` paths, make sure the patcher handles it.
-- **Generated files are gitignored** (`public/data/**`, `public/<sport>/`, `.tracking/`). Do not commit them. Note that the current `.gitignore` and `eslint.config.js` ignore lists do not mention `nhl` or still reference a stale `world-cup` path; check them if you see generated NHL output showing up in diffs or lint.
+- **Generated files are gitignored** (`public/data/**`, `public/<sport>/`, `.tracking/`). Do not commit them. Keep the `.gitignore` and `eslint.config.js` ignore lists in sync with every generated sport path (`public/<sport>/` and `public/data/<sport>/`) whenever a sport is added.
 - **Do not reintroduce the retired `history/` snapshot archive.** Posting-time observations live in `.tracking/posting-times.json`, persisted between CI runs by the Actions cache.
 - **Schedule coupling:** the stale-data threshold (`STALE_THRESHOLD_HOURS = 10` in `public/app.js`), the cron in `pages.yml` (hourly 10:17-23:17 UTC), the stale banner text in `index.html`, and the README all describe the same cadence. Change them together.
 - **Client-side local detection:** `consensusUrl` in `public/app.js` uses `/api/consensus` only on `localhost`/`127.0.0.1`; everywhere else it reads the static JSON files, resolving the site root so GitHub Pages project subpaths work.

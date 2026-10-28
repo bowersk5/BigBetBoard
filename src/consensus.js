@@ -44,6 +44,19 @@ export const sports = {
       { id: "boydsbets", name: "Boyd's Bets",     url: "https://www.boydsbets.com/free-sports-picks/", parser: parseBoydsBetsSource, minExpectedPicks: 0 }
     ]
   },
+  nba: {
+    id: "nba",
+    label: "NBA",
+    minExpectedPicks: 0,
+    sources: [
+      { id: "covers",    name: "Covers",         url: "https://www.covers.com/picks/nba",          parser: parseCoversSource },
+      { id: "pickswise", name: "Pickswise",      url: "https://www.pickswise.com/nba/picks/",      parser: parsePickswiseSource },
+      { id: "action",    name: "Action Network", url: "https://www.actionnetwork.com/nba/picks/",  parser: parseActionSource },
+      { id: "thelines",  name: "The Lines",      url: "https://www.thelines.com/picks/nba/",       parser: parseTheLinesSource, minExpectedPicks: 0 },
+      { id: "wagertalk", name: "WagerTalk",      url: "https://www.wagertalk.com/free-sports-picks/nba", parser: parseWagerTalkSource, minExpectedPicks: 0 },
+      { id: "boydsbets", name: "Boyd's Bets",    url: "https://www.boydsbets.com/free-sports-picks/", parser: parseBoydsBetsSource, minExpectedPicks: 0 }
+    ]
+  },
   ncaaf: {
     id: "ncaaf",
     label: "College Football",
@@ -88,6 +101,7 @@ const teamAliases = {
 const sportTeamAliases = {
   mlb: { CHI: "CHC", LA: "LAD", NO: "NOP", NY: "NYY" },
   nfl: { ARZ: "ARI", JAC: "JAX", LA: "LAR", WSH: "WAS" },
+  nba: { NY: "NYK", NO: "NOP", NOR: "NOP", NOH: "NOP", GSW: "GS", SAS: "SA", UTAH: "UTA", CHO: "CHA" },
 };
 
 const teamNameAliases = [
@@ -118,6 +132,16 @@ const teamNameAliases = [
 ];
 
 const sportTeamNameAliases = {
+  nba: [
+    ["hornets", "CHA"], ["nets", "BRK"], ["hawks", "ATL"], ["celtics", "BOS"],
+    ["bulls", "CHI"], ["cavaliers", "CLE"], ["mavericks", "DAL"], ["nuggets", "DEN"],
+    ["pistons", "DET"], ["warriors", "GS"], ["rockets", "HOU"], ["pacers", "IND"],
+    ["clippers", "LAC"], ["lakers", "LAL"], ["grizzlies", "MEM"], ["heat", "MIA"],
+    ["bucks", "MIL"], ["timberwolves", "MIN"], ["pelicans", "NOP"], ["knicks", "NYK"],
+    ["thunder", "OKC"], ["magic", "ORL"], ["76ers", "PHI"], ["sixers", "PHI"],
+    ["suns", "PHX"], ["trail blazers", "POR"], ["blazers", "POR"], ["kings", "SAC"],
+    ["spurs", "SA"], ["raptors", "TOR"], ["jazz", "UTA"], ["wizards", "WAS"]
+  ],
   nfl: [
     ["cardinals", "ARI"], ["falcons", "ATL"], ["ravens", "BAL"], ["bills", "BUF"],
     ["panthers", "CAR"], ["bears", "CHI"], ["bengals", "CIN"], ["browns", "CLE"],
@@ -591,6 +615,7 @@ function parseBoydsBetsSource(html, config) {
     mlb: ["MLB"],
     nfl: ["NFL"],
     nhl: ["NHL"],
+    nba: ["NBA"],
     ncaaf: ["NCAA-F", "NCAAF", "College Football"]
   }[config.id] || [];
   const picks = [];
@@ -729,7 +754,8 @@ function isRecentTheLinesArticle(title, href, sport) {
     if (!hrefLower.includes("/picks/")) return false;
     const sportKeywords = {
       mlb: ["mlb", "baseball"],
-      nfl: ["nfl", "football"]
+      nfl: ["nfl", "football"],
+      nba: ["nba", "basketball"]
     };
     if (!sportKeywords[sport]?.some((kw) => lower.includes(kw))) return false;
   }
@@ -861,7 +887,7 @@ function normalizeMarket(market = "", selection = "", type = "", sport = "") {
  * back to a player-name/stat combination in the pick text.
  */
 function isPlayerProp(market = "", selection = "", type = "", sport = "") {
-  if (!/^(?:mlb|nfl|nhl)$/.test(sport) || /game\s+prop/i.test(market)) return false;
+  if (!/^(?:mlb|nfl|nhl|nba)$/.test(sport) || /game\s+prop/i.test(market)) return false;
 
   const marketText = cleanText(`${market} ${type}`).toLowerCase();
   const selectionText = cleanText(selection);
@@ -869,9 +895,19 @@ function isPlayerProp(market = "", selection = "", type = "", sport = "") {
     ? /\b(?:home runs?|hits?(?: allowed)?|total bases|runs(?: scored)?|runs batted in|rbi|stolen bases?|pitcher strikeouts?|strikeouts?|outs recorded|earned runs? allowed|walks(?: allowed)?|singles|doubles|triples)\b/i
     : sport === "nfl"
       ? /\b(?:passing (?:yards|touchdowns?|attempts|completions)|rushing (?:yards|attempts|touchdowns?)|receiving (?:yards|touchdowns?)|receptions?|anytime touchdown(?: scorer)?|first touchdown(?: scorer)?|last touchdown(?: scorer)?|interceptions? thrown|longest (?:pass|rush|reception)|kicking points)\b/i
-      : /\b(?:goals?|assists?|points?|shots?(?: on goal)?|saves?|power play points?|blocked shots?|hits?|faceoffs? won|penalty minutes)\b/i;
+      : sport === "nba"
+        ? /\b(?:points?|total points|rebounds?|total rebounds|assists?|total assists|threes?|three-pointers?|3-pointers?|steals?|blocks?|turnovers?|pra|double[- ]double|triple[- ]double)\b/i
+        : /\b(?:goals?|assists?|points?|shots?(?: on goal)?|saves?|power play points?|blocked shots?|hits?|faceoffs? won|penalty minutes)\b/i;
 
   if (playerStat.test(marketText)) return true;
+  if (sport === "nba") {
+    // Game totals such as "Lakers Over 220.5 Total Points" or "Over 224.5 Total Points"
+    // contain stat words, but they are not player props.
+    const lower = selectionText.toLowerCase();
+    if (sportTeamNameAliases.nba.some(([name]) => new RegExp("\\b" + name + "\\b").test(lower))) return false;
+    const nameText = selectionText.replace(/\b(?:total|team|scored|points?|rebounds?|assists?|threes?|steals?|blocks?|turnovers?)\b/gi, " ");
+    return playerStat.test(selectionText) && /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(nameText);
+  }
   return playerStat.test(selectionText) && /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(selectionText);
 }
 
