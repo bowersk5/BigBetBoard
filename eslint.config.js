@@ -16,7 +16,7 @@ const sharedRules = {
 
 export default [
   {
-    ignores: ["node_modules/**", "public/data/**", "public/nfl/**", "public/ncaaf/**", "public/nba/**", "public/nhl/**", ".tracking/**"]
+    ignores: ["node_modules/**", "public/data/**", "public/ncaaf/**", "public/nba/**", "public/nhl/**", ".tracking/**"]
   },
   {
     // Server-side code: Node + ES modules.

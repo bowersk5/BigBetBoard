@@ -16,7 +16,7 @@ async function main() {
   let trackingHistory = await readTrackingHistory();
 
   for (const config of Object.values(sports)) {
-    const sportDir = config.id === "mlb" ? outputDir : join(outputDir, config.id);
+    const sportDir = config.id === "nfl" ? outputDir : join(outputDir, config.id);
     await mkdir(sportDir, { recursive: true });
     trackingHistory = await writeSportData(config, sportDir, trackingHistory);
   }
@@ -27,7 +27,7 @@ async function main() {
 
   // Write sport pages so GitHub Pages can serve supported sport routes.
   for (const config of Object.values(sports)) {
-    if (config.id !== "mlb") {
+    if (config.id !== "nfl") {
       await writeSportHtml(config);
     }
   }

@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildConsensus, normalizePick, sports } from "../src/consensus.js";
 
+// MLB is inactive, but keep fixture coverage for its source-specific markup.
+const inactiveMlbConfig = { id: "mlb" };
+
 test("groups normalized picks by matchup, market, and selection", () => {
   const consensus = buildConsensus([
     {
@@ -206,7 +209,7 @@ test("configures the requested NFL sources", () => {
   assert.equal(nfl.sources.find((source) => source.id === "bettingpros")?.url, "https://www.bettingpros.com/");
   assert.equal(nfl.sources.find((source) => source.id === "wagertalk")?.url, "https://www.wagertalk.com/free-sports-picks/nfl");
   assert.equal(nfl.sources.find((source) => source.id === "boydsbets")?.url, "https://www.boydsbets.com/free-sports-picks/");
-  assert.equal(sports.mlb.sources.find((source) => source.id === "wagertalk")?.url, "https://www.wagertalk.com/free-sports-picks/mlb");
+  assert.equal(sports.mlb, undefined);
 });
 
 test("parses WagerTalk free-pick cards", () => {
@@ -256,8 +259,8 @@ test("parses Pickswise streamed pick rows when __NEXT_DATA__ is absent", () => {
     pickswiseFlightRow("424", "ARI vs CIN", "Moneyline - Arizona Diamondbacks", "-147")
   ].join(",")}]}]`;
   const html = `<script>self.__next_f.push([1,${JSON.stringify(flight)}])</script>`;
-  const pickswise = sports.mlb.sources.find((source) => source.id === "pickswise");
-  const picks = pickswise.parser(html, sports.mlb);
+  const pickswise = sports.nfl.sources.find((source) => source.id === "pickswise");
+  const picks = pickswise.parser(html, inactiveMlbConfig);
 
   assert.equal(picks.length, 2);
   assert.equal(picks[0].matchup, "LAD @ CHW");
@@ -316,8 +319,8 @@ test("parses Action Network expert profiles from __NEXT_DATA__", () => {
     }
   };
   const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(nextData)}</script>`;
-  const action = sports.mlb.sources.find((source) => source.id === "action");
-  const picks = action.parser(html, sports.mlb);
+  const action = sports.nfl.sources.find((source) => source.id === "action");
+  const picks = action.parser(html, inactiveMlbConfig);
 
   assert.equal(picks.length, 2);
   assert.equal(picks[0].matchup, "BOS @ NYY");
@@ -333,10 +336,10 @@ test("parses Action Network expert profiles from __NEXT_DATA__", () => {
 
 test("returns no picks when Action Network markup has no expert profiles", () => {
   const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: {} } })}</script>`;
-  const action = sports.mlb.sources.find((source) => source.id === "action");
+  const action = sports.nfl.sources.find((source) => source.id === "action");
 
-  assert.deepEqual(action.parser(html, sports.mlb), []);
-  assert.deepEqual(action.parser("<html><body>No data here</body></html>", sports.mlb), []);
+  assert.deepEqual(action.parser(html, inactiveMlbConfig), []);
+  assert.deepEqual(action.parser("<html><body>No data here</body></html>", inactiveMlbConfig), []);
 });
 
 test("extracts a pick from a standard The Lines article title", () => {
@@ -347,8 +350,8 @@ test("extracts a pick from a standard The Lines article title", () => {
       </h2>
     </body></html>
   `;
-  const thelines = sports.mlb.sources.find((source) => source.id === "thelines");
-  const picks = thelines.parser(html, sports.mlb);
+  const thelines = sports.nfl.sources.find((source) => source.id === "thelines");
+  const picks = thelines.parser(html, inactiveMlbConfig);
 
   assert.equal(picks.length, 1);
   assert.equal(picks[0].matchup, "NYY @ BOS");
@@ -364,8 +367,8 @@ test("falls back to scanning plain links when The Lines title markup changes", (
       <a href="https://www.thelines.com/picks/mlb/nyy-vs-bos-pick/" class="td-image-wrap">NYY vs BOS Pick: Over 8.5 (-110) | MLB Best Bet</a>
     </body></html>
   `;
-  const thelines = sports.mlb.sources.find((source) => source.id === "thelines");
-  const picks = thelines.parser(html, sports.mlb);
+  const thelines = sports.nfl.sources.find((source) => source.id === "thelines");
+  const picks = thelines.parser(html, inactiveMlbConfig);
 
   assert.equal(picks.length, 1);
   assert.equal(picks[0].matchup, "NYY @ BOS");
@@ -374,9 +377,9 @@ test("falls back to scanning plain links when The Lines title markup changes", (
 
 test("returns no picks when The Lines page has no matching article links", () => {
   const html = "<html><body><p>Nothing relevant here.</p></body></html>";
-  const thelines = sports.mlb.sources.find((source) => source.id === "thelines");
+  const thelines = sports.nfl.sources.find((source) => source.id === "thelines");
 
-  assert.deepEqual(thelines.parser(html, sports.mlb), []);
+  assert.deepEqual(thelines.parser(html, inactiveMlbConfig), []);
 });
 
 function pickswiseFlightRow(id, matchup, selection, odds) {

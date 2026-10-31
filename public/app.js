@@ -1,7 +1,6 @@
 import { startTimeMillis as parseStartTimeMillis } from "./timeUtils.js";
 
 const sports = {
-  mlb: { label: "MLB", sourceUrl: "https://www.covers.com/picks/mlb" },
   nfl: { label: "NFL", sourceUrl: "https://www.covers.com/picks/nfl" },
   nba: { label: "NBA", sourceUrl: "https://www.covers.com/picks/nba" },
   nhl: { label: "NHL", sourceUrl: "https://www.covers.com/picks/nhl" },
@@ -410,7 +409,7 @@ function consensusUrl(refresh = false) {
 
 function staticConsensusUrl(cacheBust = "") {
   const base = siteRoot();
-  return state.sport === "mlb"
+  return state.sport === "nfl"
     ? `${base}data/consensus.json${cacheBust}`
     : `${base}data/${state.sport}/consensus.json${cacheBust}`;
 }
@@ -486,11 +485,11 @@ function currentSport() {
   if (sportFromPath) return sportFromPath;
   const querySport = new URLSearchParams(window.location.search).get("sport");
   if (sportSlugs.has(querySport)) return querySport;
-  return "mlb";
+  return "nfl";
 }
 
 function renderSportChrome() {
-  const sport = sports[state.sport] || sports.mlb;
+  const sport = sports[state.sport] || sports.nfl;
   els.sportTitle.textContent = `${sport.label} Most Agreed Picks`;
   els.sourceLink.href = sport.sourceUrl;
   els.sportLinks.forEach((link) => {

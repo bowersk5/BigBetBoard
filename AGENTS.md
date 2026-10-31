@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. Humans should read `RE
 
 ## Project Overview
 
-**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for MLB, NFL, NBA, NHL, and college football (NCAAF).
+**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for NFL, NBA, NHL, and college football (NCAAF).
 
 - Production: static files generated into `public/` and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - Local: `server.js` serves the same frontend plus live `/api/*` endpoints.
@@ -32,7 +32,7 @@ src/postingTimes.js   first-seen posting-time tracking and report
 src/sportPageHtml.js  patches public/index.html into /<sport>/index.html
 public/app.js         browser UI (market filters, cards, parlay slip, theme)
 public/timeUtils.js   start-time parsing shared by server AND browser
-public/index.html     MLB page and template for all other sport pages
+public/index.html     NFL page and template for all other sport pages
 public/styles.css     styles (a "Phantom" theme layer overrides the earlier base styles)
 scripts/generateStaticData.js  build entry point for GitHub Pages
 server.js             static file server + /api/picks and /api/consensus
@@ -44,7 +44,7 @@ test/*.test.js        node:test suites
 1. `fetchHtml` pulls each source page. Covers is fetched once, plus each game's expanded matchup page (wrapped in `<!-- COVERS_EXPANDED_START ... -->` markers by `wrapExpandedPage`).
 2. Each source parser in `src/consensus.js` returns raw picks, passed through `normalizePick` into the shared shape: `matchup, startsAt, eventKey, market, selection, odds, expert, analysis, made, key`.
 3. `buildConsensus` groups by `key` (`eventKey|market|selectionKey`) and ranks by confidence.
-4. The frontend loads `data/consensus.json` (MLB) or `data/<sport>/consensus.json`, filters to unstarted games, and renders one card per game, grouped by market tab.
+4. The frontend loads `data/consensus.json` (NFL) or `data/<sport>/consensus.json`, filters to unstarted games, and renders one card per game, grouped by market tab.
 
 ## Conventions
 
@@ -85,7 +85,7 @@ Market normalization lives in `normalizeMarket` / `isPlayerProp` (`src/consensus
 - **Team abbreviations are inconsistent across sources.** Use `normalizeTeamAbbr`, `teamAliases` (global), `sportTeamAliases` (per sport, e.g. `CHI`/`LA`/`NY` mean different teams in MLB vs elsewhere), `teamNameAliases`, and `sportTeamNameAliases` (NFL names that collide with MLB/NHL names, like Cardinals, Giants, Jets, Panthers, Rangers). Alias lookups use substring matching on lowercase names, so order matters; put more specific names first.
 - **Confidence scoring** is `sourceCount * 200 + pickCount * 10 + 50 if recent`. Cross-source agreement is deliberately dominant; do not change weights without updating the doc comment on `buildConsensus` and its tests.
 - **Covers filtering:** `isTodayExpertPick` keeps only human-analyst Covers picks published on the current Eastern day. Unknown `made` formats are kept on purpose so a markup change does not silently drop the source.
-- **Sport pages are derived, not hand-written.** `public/nfl/`, `public/ncaaf/` (and other non-MLB sport pages) are generated from `public/index.html` by `patchSportPageHtml`. Edit `public/index.html` or `src/sportPageHtml.js`, never the generated copies. If you add markup that contains relative `href`/`src` paths, make sure the patcher handles it.
+- **Sport pages are derived, not hand-written.** `public/nba/`, `public/nhl/`, `public/ncaaf/` (and other non-NFL sport pages) are generated from `public/index.html` by `patchSportPageHtml`. Edit `public/index.html` or `src/sportPageHtml.js`, never the generated copies. If you add markup that contains relative `href`/`src` paths, make sure the patcher handles it.
 - **Generated files are gitignored** (`public/data/**`, `public/<sport>/`, `.tracking/`). Do not commit them. Keep the `.gitignore` and `eslint.config.js` ignore lists in sync with every generated sport path (`public/<sport>/` and `public/data/<sport>/`) whenever a sport is added.
 - **Do not reintroduce the retired `history/` snapshot archive.** Posting-time observations live in `.tracking/posting-times.json`, persisted between CI runs by the Actions cache.
 - **Schedule coupling:** the stale-data threshold (`STALE_THRESHOLD_HOURS = 10` in `public/app.js`), the cron in `pages.yml` (hourly 10:17-23:17 UTC), the stale banner text in `index.html`, and the README all describe the same cadence. Change them together.

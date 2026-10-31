@@ -1,7 +1,7 @@
 {
   "name": "bigbetboard",
   "version": "1.0.0",
-  "description": "A zero-dependency dashboard that compares public betting picks across sources for MLB, NFL, and college football.",
+  "description": "A zero-dependency dashboard that compares public betting picks across sources for NFL, NBA, NHL, and college football.",
   "type": "module",
   "scripts": {
     "build:pages": "node scripts/generateStaticData.js",

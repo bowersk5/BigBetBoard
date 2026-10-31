@@ -3,20 +3,6 @@ import { decodeEntities, fetchHtml } from "./utils.js";
 import { startTimeMillis } from "../public/timeUtils.js";
 
 export const sports = {
-  mlb: {
-    id: "mlb",
-    label: "MLB",
-    minExpectedPicks: 3,
-    sources: [
-      { id: "covers",    name: "Covers",       url: "https://www.covers.com/picks/mlb",         parser: parseCoversSource },
-      { id: "pickswise", name: "Pickswise",     url: "https://www.pickswise.com/mlb/picks/",     parser: parsePickswiseSource },
-      { id: "action",    name: "Action Network",url: "https://www.actionnetwork.com/mlb/picks/", parser: parseActionSource },
-      { id: "thelines",  name: "The Lines",     url: "https://www.thelines.com/picks/mlb/",      parser: parseTheLinesSource },
-      { id: "bettingpros", name: "BettingPros",  url: "https://www.bettingpros.com/",             parser: parseBettingProsSource, minExpectedPicks: 0 },
-      { id: "wagertalk", name: "WagerTalk",      url: "https://www.wagertalk.com/free-sports-picks/mlb", parser: parseWagerTalkSource, minExpectedPicks: 0 },
-      { id: "boydsbets", name: "Boyd's Bets",    url: "https://www.boydsbets.com/free-sports-picks/", parser: parseBoydsBetsSource, minExpectedPicks: 0 }
-    ]
-  },
   nfl: {
     id: "nfl",
     label: "NFL",
@@ -73,7 +59,7 @@ export const sports = {
   }
 };
 
-const defaultSport = "mlb";
+const defaultSport = "nfl";
 
 // Team abbreviations that need a common spelling across sources.
 const teamAliases = {
@@ -154,10 +140,6 @@ const sportTeamNameAliases = {
     ["titans", "TEN"], ["commanders", "WAS"]
   ]
 };
-
-export async function fetchMlbConsensus({ coversHtml } = {}) {
-  return fetchConsensus({ sport: "mlb", coversHtml });
-}
 
 export async function fetchConsensus({ sport = defaultSport, coversHtml } = {}) {
   const config = sportConfig(sport);

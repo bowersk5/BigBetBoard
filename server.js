@@ -137,7 +137,7 @@ async function sportPageHtml(sport) {
 }
 
 async function serveStatic(pathname, res) {
-  // The root page is the MLB page.
+  // The root page is the NFL page.
   if (pathname === "/") {
     try {
       const body = await readFile(join(publicDir, "index.html"));

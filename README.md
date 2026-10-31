@@ -1,14 +1,14 @@
 # BigBetBoard
 
-A zero-dependency Node.js dashboard that gathers public betting picks, normalizes them into a shared format, and highlights agreement between sources for MLB, NFL, NBA, NHL, and college football.
+A zero-dependency Node.js dashboard that gathers public betting picks, normalizes them into a shared format, and highlights agreement between sources for NFL, NBA, NHL, and college football.
 
 The production site is generated into `public/` and deployed through GitHub Pages. The local server uses the same frontend while providing live API endpoints for refreshing source data.
 
 ## Features
 
-- Separate MLB, NFL, NBA, NHL, and college-football pages.
+- Separate NFL, NBA, NHL, and college-football pages.
 - Consensus cards grouped by matchup, market, and selection.
-- Market views for Moneyline, Total, Spread, Player Props, Prop, and Parlay when those markets are available. MLB, NFL, NBA, and NHL player props have their own view; baseball run lines are normalized into Spread.
+- Market views for Moneyline, Total, Spread, Player Props, Prop, and Parlay when those markets are available. NFL, NBA, and NHL player props have their own view.
 - Game start times when supplied by a source.
 - Source agreement, expert counts, odds samples, and expandable analysis.
 - A collapsible parlay slip with combined American odds and estimated payout.
@@ -20,16 +20,6 @@ There is no combined **All** market view. The first available market opens autom
 ## Sports and Sources
 
 Source configuration and parsers live in `src/consensus.js`.
-
-### MLB
-
-- [Covers](https://www.covers.com/picks/mlb)
-- [Pickswise](https://www.pickswise.com/mlb/picks/)
-- [Action Network](https://www.actionnetwork.com/mlb/picks/)
-- [The Lines](https://www.thelines.com/picks/mlb/)
-- [BettingPros](https://www.bettingpros.com/)
-- [WagerTalk](https://www.wagertalk.com/free-sports-picks/mlb)
-- [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
 
 ### NFL
 
@@ -97,17 +87,14 @@ PORT=4000 npm start
 
 | Route | Description |
 | --- | --- |
-| `/` | MLB dashboard |
-| `/nfl/` | NFL dashboard |
+| `/` | NFL dashboard |
 | `/nba/` | NBA dashboard |
 | `/nhl/` | NHL dashboard |
 | `/ncaaf/` | College Football dashboard |
-| `/api/picks?sport=mlb` | Live Covers MLB payload |
 | `/api/picks?sport=nfl` | Live Covers NFL payload |
 | `/api/picks?sport=nba` | Live Covers NBA payload |
 | `/api/picks?sport=nhl` | Live Covers NHL payload |
 | `/api/picks?sport=ncaaf` | Live Covers College Football payload |
-| `/api/consensus?sport=mlb` | Live multi-source MLB consensus |
 | `/api/consensus?sport=nfl` | Live multi-source NFL consensus |
 | `/api/consensus?sport=nba` | Live multi-source NBA consensus |
 | `/api/consensus?sport=nhl` | Live multi-source NHL consensus |
@@ -155,11 +142,8 @@ When a market contains cross-source agreement, the UI prioritizes those entries.
 `npm run build:pages` writes:
 
 ```text
-public/data/picks.json
-public/data/consensus.json
-public/data/nfl/picks.json
-public/data/nfl/consensus.json
-public/nfl/index.html
+public/data/picks.json (NFL)
+public/data/consensus.json (NFL)
 public/data/nba/picks.json
 public/data/nba/consensus.json
 public/nba/index.html
@@ -171,7 +155,7 @@ public/data/ncaaf/consensus.json
 public/ncaaf/index.html
 ```
 
-The root data files belong to MLB. Other sport output lives under `public/data/<sport>/`.
+The root data files belong to NFL. Other sport output lives under `public/data/<sport>/`.
 
 ### `picks.json`
 
@@ -237,7 +221,7 @@ Generated data and sport subpages are ignored by Git because CI rebuilds them fo
 └── server.js
 ```
 
-- `public/index.html` is the MLB page and template for generated sport subpages.
+- `public/index.html` is the NFL page and template for generated sport subpages.
 - `public/app.js` selects the current sport, loads data, renders market filters, and manages the parlay and theme controls.
 - `scripts/generateStaticData.js` fetches sources and produces deployable static files.
 - `src/consensus.js` defines sports, source parsers, normalization, and consensus ranking.
