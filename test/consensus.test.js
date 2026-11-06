@@ -193,6 +193,19 @@ test("configures college football with the active source routes", () => {
   assert.equal(ncaaf.sources.find((source) => source.id === "boydsbets")?.url, "https://www.boydsbets.com/free-sports-picks/");
 });
 
+test("configures college basketball with the active source routes", () => {
+  const ncaab = sports.ncaab;
+
+  assert.equal(ncaab.label, "College Basketball");
+  assert.equal(ncaab.sources.length, 6);
+  assert.equal(ncaab.sources.find((source) => source.id === "covers")?.url, "https://www.covers.com/picks/ncaab");
+  assert.equal(ncaab.sources.find((source) => source.id === "pickswise")?.url, "https://www.pickswise.com/college-basketball/picks/");
+  assert.equal(ncaab.sources.find((source) => source.id === "action")?.url, "https://www.actionnetwork.com/ncaab/picks/");
+  assert.equal(ncaab.sources.find((source) => source.id === "bettingpros")?.url, "https://www.bettingpros.com/");
+  assert.equal(ncaab.sources.find((source) => source.id === "wagertalk")?.url, "https://www.wagertalk.com/free-sports-picks/college-basketball");
+  assert.equal(ncaab.sources.find((source) => source.id === "boydsbets")?.url, "https://www.boydsbets.com/free-sports-picks/");
+});
+
 test("configures NHL with the active source routes", () => {
   const nhl = sports.nhl;
 

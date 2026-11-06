@@ -7,11 +7,13 @@ public/data/picks.json
 public/data/consensus.json
 public/data/posting-times.json
 public/data/ncaaf/
+public/data/ncaab/
 public/data/nba/
 public/data/nhl/
 
 # Generated sport subdirectory pages (built by scripts/generateStaticData.js)
 public/ncaaf/
+public/ncaab/
 public/nba/
 public/nhl/
 

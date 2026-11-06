@@ -1,7 +1,7 @@
 {
   "sport": "nhl",
   "sportLabel": "NHL",
-  "generatedAt": "2026-10-28T00:41:11.573Z",
+  "generatedAt": "2026-11-01T14:44:13.614Z",
   "sources": [
     {
       "id": "covers",
@@ -9,7 +9,7 @@
       "url": "https://www.covers.com/picks/nhl",
       "error": null,
       "warning": null,
-      "picks": 6
+      "picks": 9
     },
     {
       "id": "pickswise",
@@ -17,7 +17,7 @@
       "url": "https://www.pickswise.com/nhl/picks/",
       "error": null,
       "warning": null,
-      "picks": 0
+      "picks": 1
     },
     {
       "id": "action",
@@ -25,7 +25,7 @@
       "url": "https://www.actionnetwork.com/nhl/picks/",
       "error": null,
       "warning": null,
-      "picks": 11
+      "picks": 0
     },
     {
       "id": "thelines",
@@ -41,7 +41,7 @@
       "url": "https://www.wagertalk.com/free-sports-picks/nhl",
       "error": null,
       "warning": null,
-      "picks": 4
+      "picks": 0
     },
     {
       "id": "boydsbets",
@@ -49,478 +49,330 @@
       "url": "https://www.boydsbets.com/free-sports-picks/",
       "error": null,
       "warning": null,
-      "picks": 2
+      "picks": 0
     }
   ],
   "picks": [
     {
-      "matchup": "VAN @ ANA",
-      "startsAt": "Tue, Oct 27 • 10:00 PM ET",
-      "eventKey": "VAN @ ANA|2026-10-28T02:00",
-      "market": "Player Props",
-      "selection": "Cutter Gauthier o0.5 Goals Scored",
-      "odds": "o0.5 +135",
-      "expert": "Todd Cordell",
-      "analysis": "I’m targeting Cutter Gauthier to score and would play him up to 48%.",
-      "made": "13 hours ago",
-      "key": "VAN @ ANA|2026-10-28T02:00|Player Props|cutter gauthier o0.5 goals scored",
-      "sourceId": "covers",
-      "source": "Covers",
-      "url": "https://www.covers.com/picks/nhl"
-    },
-    {
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "eventKey": "BUF @ SJ|2026-10-28T02:30",
-      "market": "Player Props",
-      "selection": "Macklin Celebrini o0.5 Goals Scored",
-      "odds": "o0.5 +135",
-      "expert": "Neil Parker",
-      "analysis": "The superstar has been held without a goal in consecutive games despite collecting two individual high-danger scoring chances, and Celebrini’s underlying numbers are promising, so I recommend him to find the back of the net up to 45%. His 12.5% shooting percentage is below last year’s 15.7% mark while his 1.13 individual expected goals per 60 minutes is right in line with his 1.09 ixG/60 last season.",
-      "made": "7 hours ago",
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|macklin celebrini o0.5 goals scored",
-      "sourceId": "covers",
-      "source": "Covers",
-      "url": "https://www.covers.com/picks/nhl"
-    },
-    {
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "eventKey": "BUF @ SJ|2026-10-28T02:30",
+      "matchup": "WIN @ CAR",
+      "startsAt": "Sun, Nov 1 • 1:00 PM ET",
+      "eventKey": "WIN @ CAR|2026-11-01T18:00",
       "market": "Moneyline",
-      "selection": "SJ Moneyline",
-      "odds": "+130",
-      "expert": "Neil Parker",
-      "analysis": "This is an upset spot forSan Jose at the SAP Center, and I’m comfortable recommending the Sharks moneyline to 46%. Sharks goalie Yaroslav Askarov has a monster .946 save percentage with 6.09 goals saved above expected across his past two starts, and the Sabres have dropped six of eight while allowing 3.6 goals per game and ranking 21st in xGF% at five-on-five.",
-      "made": "7 hours ago",
-      "key": "BUF @ SJ|2026-10-28T02:30|Moneyline|SJ",
+      "selection": "CAR Moneyline",
+      "odds": "-270",
+      "expert": "Luc LeBlanc",
+      "analysis": "The Hurricanes lead the NHL in both expected goals share (59.92%) and expected goals for (38.16) at 5-on-5.",
+      "made": "17 minutes ago",
+      "key": "WIN @ CAR|2026-11-01T18:00|Moneyline|CAR",
       "sourceId": "covers",
       "source": "Covers",
       "url": "https://www.covers.com/picks/nhl"
     },
     {
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "eventKey": "BUF @ SJ|2026-10-28T02:30",
+      "matchup": "MIN @ WAS",
+      "startsAt": "Sun, Nov 1 • 3:30 PM ET",
+      "eventKey": "MIN @ WAS|2026-11-01T20:30",
+      "market": "Moneyline",
+      "selection": "MIN Moneyline",
+      "odds": "-108",
+      "expert": "Luc LeBlanc",
+      "analysis": "The Wild have allowed the second-fewest goals in the league and rank second in expected goals for in all situations (58.81%). Their -12.37 goals below expected is the worst mark in the NHL, suggesting they're in for some statistical correction.",
+      "made": "16 minutes ago",
+      "key": "MIN @ WAS|2026-11-01T20:30|Moneyline|MIN",
+      "sourceId": "covers",
+      "source": "Covers",
+      "url": "https://www.covers.com/picks/nhl"
+    },
+    {
+      "matchup": "UTAH @ PHI",
+      "startsAt": "Sun, Nov 1 • 4:00 PM ET",
+      "eventKey": "UTAH @ PHI|2026-11-01T21:00",
+      "market": "Moneyline",
+      "selection": "UTAH Moneyline",
+      "odds": "-155",
+      "expert": "Luc LeBlanc",
+      "analysis": "The Mammoth have won all four meetings against the Philadelphia Flyers in their franchise's short history.",
+      "made": "16 minutes ago",
+      "key": "UTAH @ PHI|2026-11-01T21:00|Moneyline|UTAH",
+      "sourceId": "covers",
+      "source": "Covers",
+      "url": "https://www.covers.com/picks/nhl"
+    },
+    {
+      "matchup": "EDM @ NYR",
+      "startsAt": "Sun, Nov 1 • 6:00 PM ET",
+      "eventKey": "EDM @ NYR|2026-11-01T23:00",
+      "market": "Moneyline",
+      "selection": "EDM Moneyline",
+      "odds": "+105",
+      "expert": "Luc LeBlanc",
+      "analysis": "The 10-2-2 Oilers are underdogs?",
+      "made": "15 minutes ago",
+      "key": "EDM @ NYR|2026-11-01T23:00|Moneyline|EDM",
+      "sourceId": "covers",
+      "source": "Covers",
+      "url": "https://www.covers.com/picks/nhl"
+    },
+    {
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
+      "eventKey": "OTT @ ANA|2026-11-02T01:00",
+      "market": "Moneyline",
+      "selection": "OTT Moneyline",
+      "odds": "-118",
+      "expert": "Luc LeBlanc",
+      "analysis": "The Ducks have allowed four or more goals in four straight games and rank 30th in the NHL in goals allowed (40) over their last 10 games.",
+      "made": "14 minutes ago",
+      "key": "OTT @ ANA|2026-11-02T01:00|Moneyline|OTT",
+      "sourceId": "covers",
+      "source": "Covers",
+      "url": "https://www.covers.com/picks/nhl"
+    },
+    {
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
+      "eventKey": "OTT @ ANA|2026-11-02T01:00",
       "market": "Player Props",
-      "selection": "Shots On Goal Rasmus Dahlin o2.5 Shots On Goal",
-      "odds": "o2.5 -118",
-      "expert": "Neil Parker",
-      "analysis": "This shot prop is in play to 55% because Dahlin’s 7.98 shots per 60 minutes are the second-highest mark among defensemen, and the Sharks allow the second-most shots per game to blueliners. Dahlin has logged an average of 24:47 ice time per game, including 3:30 quarterbacking the No. 1 power-play, and he also sports a solid 54.4 Corsi For percentage and 56.1% shot share at five-on-five.",
-      "made": "9 hours ago",
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|shots on goal rasmus dahlin o2.5 shots on goal",
+      "selection": "Drake Batherson o0.5 Goals Scored",
+      "odds": "o0.5 +185",
+      "expert": "Chris Faria",
+      "analysis": "Drake Batherson paces the Sens in shots (36) and ranks second in individual expected goals (5.69) as well as high-danger chances (19).",
+      "made": "8 hours ago",
+      "key": "OTT @ ANA|2026-11-02T01:00|Player Props|drake batherson o0.5 goals scored",
       "sourceId": "covers",
       "source": "Covers",
       "url": "https://www.covers.com/picks/nhl"
     },
     {
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "eventKey": "BUF @ SJ|2026-10-28T02:30",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
+      "eventKey": "OTT @ ANA|2026-11-02T01:00",
       "market": "Player Props",
-      "selection": "Olen Zellweger o1.5 Shots On Goal",
-      "odds": "o1.5 -130",
-      "expert": "Todd Cordell",
-      "analysis": "I’m backing Olen Zellweger for 2+ shots to 62%.",
-      "made": "12 hours ago",
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|olen zellweger o1.5 shots on goal",
+      "selection": "Tim Stutzle o0.5 Assists",
+      "odds": "o0.5 -113",
+      "expert": "Chris Faria",
+      "analysis": "Tim Stutzle has recorded four helpers over his last two games and has at least one assist in 10 of 15 contests this season.",
+      "made": "8 hours ago",
+      "key": "OTT @ ANA|2026-11-02T01:00|Player Props|tim stutzle o0.5 assists",
       "sourceId": "covers",
       "source": "Covers",
       "url": "https://www.covers.com/picks/nhl"
     },
     {
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "eventKey": "BUF @ SJ|2026-10-28T02:30",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
+      "eventKey": "OTT @ ANA|2026-11-02T01:00",
+      "market": "Moneyline",
+      "selection": "OTT Moneyline",
+      "odds": "-118",
+      "expert": "Chris Faria",
+      "analysis": "I'm on the Sens tonight up to 58%.",
+      "made": "8 hours ago",
+      "key": "OTT @ ANA|2026-11-02T01:00|Moneyline|OTT",
+      "sourceId": "covers",
+      "source": "Covers",
+      "url": "https://www.covers.com/picks/nhl"
+    },
+    {
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
+      "eventKey": "OTT @ ANA|2026-11-02T01:00",
       "market": "Parlay",
-      "selection": "3 LEG PARLAY IS Ivar Stenberg o0.5 Points Points Olen Zellweger o1.5 Shots On Goal Shots On Goal",
+      "selection": "3 LEG PARLAY Tim Stutzle o1.5 Points Moneyline o6.5 Total",
       "odds": "",
-      "expert": "Neil Parker",
-      "analysis": "Sharks goalie Yaroslav Askarov has a monster .946 save percentage with 6.09 goals saved above expected across his past two starts, and the Sabres have dropped six of eight while allowing 3.6 goals per game and ranking 21st in xGF% at five-on-five. San Jose is also rolling out a top line of Macklin Celebrini, Will Smith, and Ivar Stenberg, and the trio will also skate on the No. 1 power-play unit. Stenberg has nine points through 12 games, and as noted, the Sabres have been a mess defensively. Turning to Zellweger, he’s collected 23 shots and 43 attempts across his past six games while reaching this benchmark in each. San Jose has allowed the sixth-most shots per game, too.",
-      "made": "6 hours ago",
-      "key": "BUF @ SJ|2026-10-28T02:30|Parlay|3 leg parlay is ivar stenberg o0.5 points points olen zellweger o1.5 shots on goal shots on goal",
+      "expert": "Chris Faria",
+      "analysis": "Tim Stutzle is at the heart of Ottawa's offense with two consecutive multi-point outings and at least one point in 12 of 15 games this season. He leads the Senators in goals above expected (3.9) and second in points per 60 (3.84).",
+      "made": "8 hours ago",
+      "key": "OTT @ ANA|2026-11-02T01:00|Parlay|3 leg parlay tim stutzle o1.5 points moneyline o6.5 total",
       "sourceId": "covers",
       "source": "Covers",
       "url": "https://www.covers.com/picks/nhl"
     },
     {
-      "matchup": "CBJ @ PHI",
-      "startsAt": "2026-10-27T23:00:00.000Z",
-      "eventKey": "CBJ @ PHI|2026-10-27T23:00",
+      "matchup": "WPG @ CAR",
+      "startsAt": "2026-11-01T18:00:00Z",
+      "eventKey": "WPG @ CAR|2026-11-01T18:00",
       "market": "Moneyline",
-      "selection": "PHI Moneyline",
-      "odds": "+100",
-      "expert": "Greg Liodice",
-      "analysis": "",
+      "selection": "CAR Moneyline",
+      "odds": "-160",
+      "expert": "Pickswise",
+      "analysis": "3-Way ML - Carolina Hurricanes",
       "made": "",
-      "key": "CBJ @ PHI|2026-10-27T23:00|Moneyline|PHI",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "CBJ @ PHI",
-      "startsAt": "2026-10-27T23:00:00.000Z",
-      "eventKey": "CBJ @ PHI|2026-10-27T23:00",
-      "market": "Moneyline",
-      "selection": "PHI Moneyline",
-      "odds": "+100",
-      "expert": "Nick Griffith",
-      "analysis": "",
-      "made": "",
-      "key": "CBJ @ PHI|2026-10-27T23:00|Moneyline|PHI",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "NJD @ DAL|2026-10-28T00:00",
-      "market": "Total",
-      "selection": "Under 5.5",
-      "odds": "+110",
-      "expert": "The Degenerates",
-      "analysis": "",
-      "made": "",
-      "key": "NJD @ DAL|2026-10-28T00:00|Total|Under 5.5",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "NJD @ DAL|2026-10-28T00:00",
-      "market": "Moneyline",
-      "selection": "NJD Moneyline",
-      "odds": "-105",
-      "expert": "Nick Martin",
-      "analysis": "",
-      "made": "",
-      "key": "NJD @ DAL|2026-10-28T00:00|Moneyline|NJD",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "NJD @ DAL|2026-10-28T00:00",
-      "market": "Moneyline",
-      "selection": "DAL Moneyline",
-      "odds": "-124",
-      "expert": "Austin Pendergrass",
-      "analysis": "",
-      "made": "",
-      "key": "NJD @ DAL|2026-10-28T00:00|Moneyline|DAL",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "NJD @ DAL|2026-10-28T00:00",
-      "market": "Total",
-      "selection": "Under 5.5",
-      "odds": "-102",
-      "expert": "Scott Rickenbach",
-      "analysis": "",
-      "made": "",
-      "key": "NJD @ DAL|2026-10-28T00:00|Total|Under 5.5",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "LA @ CHI",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "LA @ CHI|2026-10-28T00:00",
-      "market": "Moneyline",
-      "selection": "CHI Moneyline",
-      "odds": "+106",
-      "expert": "Brian Bitler",
-      "analysis": "",
-      "made": "",
-      "key": "LA @ CHI|2026-10-28T00:00|Moneyline|CHI",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "LA @ CHI",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "LA @ CHI|2026-10-28T00:00",
-      "market": "Prop",
-      "selection": "S.Knight o25.5 Saves",
-      "odds": "-105",
-      "expert": "Player Prop Savant",
-      "analysis": "",
-      "made": "",
-      "key": "LA @ CHI|2026-10-28T00:00|Prop|s.knight o25.5 saves",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "BOS @ CAR",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "eventKey": "BOS @ CAR|2026-10-28T00:00",
-      "market": "Total",
-      "selection": "Over 6",
-      "odds": "-110",
-      "expert": "Wags Wins",
-      "analysis": "",
-      "made": "",
-      "key": "BOS @ CAR|2026-10-28T00:00|Total|Over 6",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "MIN @ UTA",
-      "startsAt": "2026-10-28T01:00:00.000Z",
-      "eventKey": "MIN @ UTA|2026-10-28T01:00",
-      "market": "Prop",
-      "selection": "L.Cooley u2.5 SOG",
-      "odds": "-170",
-      "expert": "Allan Lem",
-      "analysis": "Tailing @Moneyball16",
-      "made": "",
-      "key": "MIN @ UTA|2026-10-28T01:00|Prop|l.cooley u2.5 sog",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "MIN @ UTA",
-      "startsAt": "2026-10-28T01:00:00.000Z",
-      "eventKey": "MIN @ UTA|2026-10-28T01:00",
-      "market": "Prop",
-      "selection": "L.Cooley u2.5 SOG",
-      "odds": "-170",
-      "expert": "Dana Forden",
-      "analysis": "Cooley has seen his shots/game drop from 1.89 last season to 1.08 this season, and even last year he was under 2.5 shots in over 2/3 of his games, 37/54. The matchup is pretty hit or miss. The Wild have been good defensively this season, but last year they were not, Cooley is at home though, but the Wild also do a pretty good job at staying out of the penalty box.",
-      "made": "",
-      "key": "MIN @ UTA|2026-10-28T01:00|Prop|l.cooley u2.5 sog",
-      "sourceId": "action",
-      "source": "Action Network",
-      "url": "https://www.actionnetwork.com/nhl/picks/"
-    },
-    {
-      "matchup": "BUF @ SJ",
-      "startsAt": "October 27, 2026 10:37 PM EDT",
-      "eventKey": "BUF @ SJ|2026-10-28T02:37",
-      "market": "Moneyline",
-      "selection": "SJ Moneyline",
-      "odds": "",
-      "expert": "Bryan Leonard",
-      "analysis": "22 Buffalo at San Jose The Sabres have won 7 of the last 8 meetings in this series, but do they really deserve to be this size of a road favorite? Four of their last five games had to go to overtime, and they have been outscored by 9 total goals on the season. This is the first game back from a six game trip for the host, but they have had the last two days off in order to negate that scheduling disadvantage. Buffalo has just three Power Play goals on the season, while the Sharks had five combined Power Play goals in just the past three overall games. PLAY SAN JOSE It's Customer Appreciation Day at Wagertalk and we are releasing a Rare 4% NHL Selection. Normally $25, that Best Bet is yours today for just 5 Dollars!",
-      "made": "Released/revised 9 hour(s) ago",
-      "key": "BUF @ SJ|2026-10-28T02:37|Moneyline|SJ",
-      "sourceId": "wagertalk",
-      "source": "WagerTalk",
-      "url": "https://www.wagertalk.com/free-sports-picks/nhl"
-    },
-    {
-      "matchup": "VAN @ ANA",
-      "startsAt": "October 27, 2026 10:07 PM EDT",
-      "eventKey": "VAN @ ANA|2026-10-28T02:07",
-      "market": "Moneyline",
-      "selection": "VAN Moneyline",
-      "odds": "",
-      "expert": "Carmine Bianco",
-      "analysis": "NHL - Vancouver Canucks at Anaheim Ducks Game Thoughts: This one's going to require some nerves but we'll look for the Canucks to pull off the upset here at the Honda Center. Vancouver comes in at 2-10-1 after winning 2 of their first 3 but have been competitive with their biggest drawback being 3rd periods. This matchup though sees them face a Ducks team coming home off a 5 game East Coast trip where they went 1-4 and they've lost 5 of 6. The series in recent years has favored Vancouver with the Canucks going 13-2 their last 15 meetings and wins in 7 of the last 8 at the Honda Center. The play is Vancouver Canucks +171",
-      "made": "Released/revised 11 hour(s) ago",
-      "key": "VAN @ ANA|2026-10-28T02:07|Moneyline|VAN",
-      "sourceId": "wagertalk",
-      "source": "WagerTalk",
-      "url": "https://www.wagertalk.com/free-sports-picks/nhl"
-    },
-    {
-      "matchup": "BUF @ SJ",
-      "startsAt": "October 27, 2026 10:37 PM EDT",
-      "eventKey": "BUF @ SJ|2026-10-28T02:37",
-      "market": "Total",
-      "selection": "Over 6.5",
-      "odds": "-120",
-      "expert": "Art DiCesare",
-      "analysis": "(21) Buffalo Sabres at (22) San Jose Sharks: Total Total Over 6.5 (-120) Both teams have been involved in high-scoring games. Buffalo: 31 goals scored and 41 allowed in 11 games. San Jose: 37 goals scored and 43 allowed in 12 games Play: OVER 6.5",
-      "made": "Released/revised 21 hour(s) ago",
-      "key": "BUF @ SJ|2026-10-28T02:37|Total|Over 6.5",
-      "sourceId": "wagertalk",
-      "source": "WagerTalk",
-      "url": "https://www.wagertalk.com/free-sports-picks/nhl"
-    },
-    {
-      "matchup": "VAN @ ANA",
-      "startsAt": "October 27, 2026 10:07 PM EDT",
-      "eventKey": "VAN @ ANA|2026-10-28T02:07",
-      "market": "Moneyline",
-      "selection": "ANA Moneyline",
-      "odds": "-145",
-      "expert": "The Prez",
-      "analysis": "Let's be honest here, the Canucks are the worst team in hockey right now. They're 0-9-1 in their last 10 and have lost six straight on the road, and tonight they walk into Anaheim. I like the Ducks to win in regulation. The bottom line here is that Vancouver is last in the league in goals allowed (4.62 a game), shots allowed (33.5), shots taken (19.8) and penalty kill (64.4%). Four 32nd-place rankings. Anaheim doesn't need to play great tonight. It needs to show up for 60 minutes. The Ducks haven't been great either. They're 5-6, they've been sliding, and Dostal is sitting at .880. I'm not pretending this is a juggernaut. Here's the stat that matters: Anaheim is 5-0-0 when it scores three or more goals. Vancouver gives up almost five a night. Anaheim's power play is at 22.2%, 12th in the league, and it gets a penalty kill that's barely stopping two out of three. That's not a typo. 64%. On the other side, the Canucks are 0-7-1 when they score exactly two goals, which tells you they can't win a low-scoring game either. Merilainen has been decent at .918, but he's facing 33 shots a night with nobody helping him. Sooner or later that breaks. I see 4-1 or 5-2 Anaheim. A team this far gone on the road doesn't hang around long enough to steal a point in overtime. PLAY: Ducks in regulation",
-      "made": "Released/revised 1 day(s) ago",
-      "key": "VAN @ ANA|2026-10-28T02:07|Moneyline|ANA",
-      "sourceId": "wagertalk",
-      "source": "WagerTalk",
-      "url": "https://www.wagertalk.com/free-sports-picks/nhl"
-    },
-    {
-      "matchup": "ANA @ ANA",
-      "startsAt": "",
-      "eventKey": "ANA @ ANA",
-      "market": "Prop",
-      "selection": "Ducks over 6&frac12;",
-      "odds": "-120",
-      "expert": "Mike Lundin",
-      "analysis": "Show Canucks vs Ducks NHL Free Pick The Angle(s): The Vancouver Canucks' defense has completely unraveled during a 10-game winless skid, allowing 44 goals over that stretch, or 4.4 per game. They've been finding the net at a decent clip though, and they now face an Anaheim Ducks team that won five of its first six games by scoring three or more goals. Anaheim has issues of its own in the crease, with Lukas Dostal posting a rough save % and the Ducks as a team allowing 3.5 goals per game. The Ducks also return home from a five-game road trip after a 5-4 win in Philadelphia. With two shaky goaltending situations and two teams giving up chances in bunches, I expect a back-and-forth game that clears this number. The Bet: Over (3%). STUNNING 14-6-0 since Sep 30 , 2026 with top-rated (4-5%) NHL picks! Mike has a 4% NHL TOP PLAY and a Blazers/Lakers NBA BOOKIE BLA$TER posted for Tuesday.",
-      "made": "",
-      "key": "ANA @ ANA|Prop|ducks over 6&frac12;",
-      "sourceId": "boydsbets",
-      "source": "Boyd's Bets",
-      "url": "https://www.boydsbets.com/free-sports-picks/"
-    },
-    {
-      "matchup": "BUF @ SJ",
-      "startsAt": "",
-      "eventKey": "BUF @ SJ",
-      "market": "Prop",
-      "selection": "Sharks over 6&frac12;",
-      "odds": "-120",
-      "expert": "Dustin Hawkins",
-      "analysis": "Show 1 Dimer on Sabres vs Sharks over 6&frac12; -120",
-      "made": "",
-      "key": "BUF @ SJ|Prop|sharks over 6&frac12;",
-      "sourceId": "boydsbets",
-      "source": "Boyd's Bets",
-      "url": "https://www.boydsbets.com/free-sports-picks/"
+      "key": "WPG @ CAR|2026-11-01T18:00|Moneyline|CAR",
+      "sourceId": "pickswise",
+      "source": "Pickswise",
+      "url": "https://www.pickswise.com/nhl/picks/"
     }
   ],
   "consensus": [
     {
-      "key": "MIN @ UTA|2026-10-28T01:00|Prop|l.cooley u2.5 sog",
-      "matchup": "MIN @ UTA",
-      "startsAt": "2026-10-28T01:00:00.000Z",
-      "market": "Prop",
-      "selection": "L.Cooley u2.5 SOG",
-      "sourceCount": 1,
-      "pickCount": 2,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Allan Lem",
-        "Action Network:Dana Forden"
-      ],
-      "odds": [
-        "-170"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Allan Lem",
-          "odds": "-170",
-          "analysis": "Tailing @Moneyball16"
-        },
-        {
-          "source": "Action Network",
-          "expert": "Dana Forden",
-          "odds": "-170",
-          "analysis": "Cooley has seen his shots/game drop from 1.89 last season to 1.08 this season, and even last year he was under 2.5 shots in over 2/3 of his games, 37/54. The matchup is pretty hit or miss. The Wild have been good defensively this season, but last year they were not, Cooley is at home though, but the Wild also do a pretty good job at staying out of the penalty box."
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 220
-    },
-    {
-      "key": "CBJ @ PHI|2026-10-27T23:00|Moneyline|PHI",
-      "matchup": "CBJ @ PHI",
-      "startsAt": "2026-10-27T23:00:00.000Z",
+      "key": "OTT @ ANA|2026-11-02T01:00|Moneyline|OTT",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
       "market": "Moneyline",
-      "selection": "PHI Moneyline",
+      "selection": "OTT Moneyline",
       "sourceCount": 1,
       "pickCount": 2,
       "sources": [
         {
-          "id": "action",
-          "name": "Action Network"
+          "id": "covers",
+          "name": "Covers"
         }
       ],
       "experts": [
-        "Action Network:Greg Liodice",
-        "Action Network:Nick Griffith"
+        "Covers:Luc LeBlanc",
+        "Covers:Chris Faria"
       ],
       "odds": [
-        "+100"
+        "-118"
       ],
       "examples": [
         {
-          "source": "Action Network",
-          "expert": "Greg Liodice",
-          "odds": "+100",
-          "analysis": ""
+          "source": "Covers",
+          "expert": "Luc LeBlanc",
+          "odds": "-118",
+          "analysis": "The Ducks have allowed four or more goals in four straight games and rank 30th in the NHL in goals allowed (40) over their last 10 games."
         },
         {
-          "source": "Action Network",
-          "expert": "Nick Griffith",
-          "odds": "+100",
-          "analysis": ""
+          "source": "Covers",
+          "expert": "Chris Faria",
+          "odds": "-118",
+          "analysis": "I'm on the Sens tonight up to 58%."
         }
       ],
-      "agreement": "1/4",
-      "confidence": 220
+      "agreement": "1/2",
+      "confidence": 270
     },
     {
-      "key": "NJD @ DAL|2026-10-28T00:00|Total|Under 5.5",
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Total",
-      "selection": "Under 5.5",
+      "key": "WIN @ CAR|2026-11-01T18:00|Moneyline|CAR",
+      "matchup": "WIN @ CAR",
+      "startsAt": "Sun, Nov 1 • 1:00 PM ET",
+      "market": "Moneyline",
+      "selection": "CAR Moneyline",
       "sourceCount": 1,
-      "pickCount": 2,
+      "pickCount": 1,
       "sources": [
         {
-          "id": "action",
-          "name": "Action Network"
+          "id": "covers",
+          "name": "Covers"
         }
       ],
       "experts": [
-        "Action Network:The Degenerates",
-        "Action Network:Scott Rickenbach"
+        "Covers:Luc LeBlanc"
       ],
       "odds": [
-        "+110",
-        "-102"
+        "-270"
       ],
       "examples": [
         {
-          "source": "Action Network",
-          "expert": "The Degenerates",
-          "odds": "+110",
-          "analysis": ""
-        },
-        {
-          "source": "Action Network",
-          "expert": "Scott Rickenbach",
-          "odds": "-102",
-          "analysis": ""
+          "source": "Covers",
+          "expert": "Luc LeBlanc",
+          "odds": "-270",
+          "analysis": "The Hurricanes lead the NHL in both expected goals share (59.92%) and expected goals for (38.16) at 5-on-5."
         }
       ],
-      "agreement": "1/4",
-      "confidence": 220
+      "agreement": "1/2",
+      "confidence": 260
     },
     {
-      "key": "BUF @ SJ|2026-10-28T02:30|Parlay|3 leg parlay is ivar stenberg o0.5 points points olen zellweger o1.5 shots on goal shots on goal",
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
+      "key": "EDM @ NYR|2026-11-01T23:00|Moneyline|EDM",
+      "matchup": "EDM @ NYR",
+      "startsAt": "Sun, Nov 1 • 6:00 PM ET",
+      "market": "Moneyline",
+      "selection": "EDM Moneyline",
+      "sourceCount": 1,
+      "pickCount": 1,
+      "sources": [
+        {
+          "id": "covers",
+          "name": "Covers"
+        }
+      ],
+      "experts": [
+        "Covers:Luc LeBlanc"
+      ],
+      "odds": [
+        "+105"
+      ],
+      "examples": [
+        {
+          "source": "Covers",
+          "expert": "Luc LeBlanc",
+          "odds": "+105",
+          "analysis": "The 10-2-2 Oilers are underdogs?"
+        }
+      ],
+      "agreement": "1/2",
+      "confidence": 260
+    },
+    {
+      "key": "MIN @ WAS|2026-11-01T20:30|Moneyline|MIN",
+      "matchup": "MIN @ WAS",
+      "startsAt": "Sun, Nov 1 • 3:30 PM ET",
+      "market": "Moneyline",
+      "selection": "MIN Moneyline",
+      "sourceCount": 1,
+      "pickCount": 1,
+      "sources": [
+        {
+          "id": "covers",
+          "name": "Covers"
+        }
+      ],
+      "experts": [
+        "Covers:Luc LeBlanc"
+      ],
+      "odds": [
+        "-108"
+      ],
+      "examples": [
+        {
+          "source": "Covers",
+          "expert": "Luc LeBlanc",
+          "odds": "-108",
+          "analysis": "The Wild have allowed the second-fewest goals in the league and rank second in expected goals for in all situations (58.81%). Their -12.37 goals below expected is the worst mark in the NHL, suggesting they're in for some statistical correction."
+        }
+      ],
+      "agreement": "1/2",
+      "confidence": 260
+    },
+    {
+      "key": "UTAH @ PHI|2026-11-01T21:00|Moneyline|UTAH",
+      "matchup": "UTAH @ PHI",
+      "startsAt": "Sun, Nov 1 • 4:00 PM ET",
+      "market": "Moneyline",
+      "selection": "UTAH Moneyline",
+      "sourceCount": 1,
+      "pickCount": 1,
+      "sources": [
+        {
+          "id": "covers",
+          "name": "Covers"
+        }
+      ],
+      "experts": [
+        "Covers:Luc LeBlanc"
+      ],
+      "odds": [
+        "-155"
+      ],
+      "examples": [
+        {
+          "source": "Covers",
+          "expert": "Luc LeBlanc",
+          "odds": "-155",
+          "analysis": "The Mammoth have won all four meetings against the Philadelphia Flyers in their franchise's short history."
+        }
+      ],
+      "agreement": "1/2",
+      "confidence": 260
+    },
+    {
+      "key": "OTT @ ANA|2026-11-02T01:00|Parlay|3 leg parlay tim stutzle o1.5 points moneyline o6.5 total",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
       "market": "Parlay",
-      "selection": "3 LEG PARLAY IS Ivar Stenberg o0.5 Points Points Olen Zellweger o1.5 Shots On Goal Shots On Goal",
+      "selection": "3 LEG PARLAY Tim Stutzle o1.5 Points Moneyline o6.5 Total",
       "sourceCount": 1,
       "pickCount": 1,
       "sources": [
@@ -530,88 +382,57 @@
         }
       ],
       "experts": [
-        "Covers:Neil Parker"
+        "Covers:Chris Faria"
       ],
       "odds": [],
       "examples": [
         {
           "source": "Covers",
-          "expert": "Neil Parker",
+          "expert": "Chris Faria",
           "odds": "",
-          "analysis": "Sharks goalie Yaroslav Askarov has a monster .946 save percentage with 6.09 goals saved above expected across his past two starts, and the Sabres have dropped six of eight while allowing 3.6 goals per game and ranking 21st in xGF% at five-on-five. San Jose is also rolling out a top line of Macklin Celebrini, Will Smith, and Ivar Stenberg, and the trio will also skate on the No. 1 power-play unit. Stenberg has nine points through 12 games, and as noted, the Sabres have been a mess defensively. Turning to Zellweger, he’s collected 23 shots and 43 attempts across his past six games while reaching this benchmark in each. San Jose has allowed the sixth-most shots per game, too."
+          "analysis": "Tim Stutzle is at the heart of Ottawa's offense with two consecutive multi-point outings and at least one point in 12 of 15 games this season. He leads the Senators in goals above expected (3.9) and second in points per 60 (3.84)."
         }
       ],
-      "agreement": "1/4",
+      "agreement": "1/2",
       "confidence": 210
     },
     {
-      "key": "VAN @ ANA|2026-10-28T02:07|Moneyline|ANA",
-      "matchup": "VAN @ ANA",
-      "startsAt": "October 27, 2026 10:07 PM EDT",
+      "key": "WPG @ CAR|2026-11-01T18:00|Moneyline|CAR",
+      "matchup": "WPG @ CAR",
+      "startsAt": "2026-11-01T18:00:00Z",
       "market": "Moneyline",
-      "selection": "ANA Moneyline",
+      "selection": "CAR Moneyline",
       "sourceCount": 1,
       "pickCount": 1,
       "sources": [
         {
-          "id": "wagertalk",
-          "name": "WagerTalk"
+          "id": "pickswise",
+          "name": "Pickswise"
         }
       ],
       "experts": [
-        "WagerTalk:The Prez"
+        "Pickswise:Pickswise"
       ],
       "odds": [
-        "-145"
+        "-160"
       ],
       "examples": [
         {
-          "source": "WagerTalk",
-          "expert": "The Prez",
-          "odds": "-145",
-          "analysis": "Let's be honest here, the Canucks are the worst team in hockey right now. They're 0-9-1 in their last 10 and have lost six straight on the road, and tonight they walk into Anaheim. I like the Ducks to win in regulation. The bottom line here is that Vancouver is last in the league in goals allowed (4.62 a game), shots allowed (33.5), shots taken (19.8) and penalty kill (64.4%). Four 32nd-place rankings. Anaheim doesn't need to play great tonight. It needs to show up for 60 minutes. The Ducks haven't been great either. They're 5-6, they've been sliding, and Dostal is sitting at .880. I'm not pretending this is a juggernaut. Here's the stat that matters: Anaheim is 5-0-0 when it scores three or more goals. Vancouver gives up almost five a night. Anaheim's power play is at 22.2%, 12th in the league, and it gets a penalty kill that's barely stopping two out of three. That's not a typo. 64%. On the other side, the Canucks are 0-7-1 when they score exactly two goals, which tells you they can't win a low-scoring game either. Merilainen has been decent at .918, but he's facing 33 shots a night with nobody helping him. Sooner or later that breaks. I see 4-1 or 5-2 Anaheim. A team this far gone on the road doesn't hang around long enough to steal a point in overtime. PLAY: Ducks in regulation"
+          "source": "Pickswise",
+          "expert": "Pickswise",
+          "odds": "-160",
+          "analysis": "3-Way ML - Carolina Hurricanes"
         }
       ],
-      "agreement": "1/4",
+      "agreement": "1/2",
       "confidence": 210
     },
     {
-      "key": "LA @ CHI|2026-10-28T00:00|Moneyline|CHI",
-      "matchup": "LA @ CHI",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Moneyline",
-      "selection": "CHI Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Brian Bitler"
-      ],
-      "odds": [
-        "+106"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Brian Bitler",
-          "odds": "+106",
-          "analysis": ""
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "VAN @ ANA|2026-10-28T02:00|Player Props|cutter gauthier o0.5 goals scored",
-      "matchup": "VAN @ ANA",
-      "startsAt": "Tue, Oct 27 • 10:00 PM ET",
+      "key": "OTT @ ANA|2026-11-02T01:00|Player Props|drake batherson o0.5 goals scored",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
       "market": "Player Props",
-      "selection": "Cutter Gauthier o0.5 Goals Scored",
+      "selection": "Drake Batherson o0.5 Goals Scored",
       "sourceCount": 1,
       "pickCount": 1,
       "sources": [
@@ -621,90 +442,28 @@
         }
       ],
       "experts": [
-        "Covers:Todd Cordell"
+        "Covers:Chris Faria"
       ],
       "odds": [
-        "o0.5 +135"
+        "o0.5 +185"
       ],
       "examples": [
         {
           "source": "Covers",
-          "expert": "Todd Cordell",
-          "odds": "o0.5 +135",
-          "analysis": "I’m targeting Cutter Gauthier to score and would play him up to 48%."
+          "expert": "Chris Faria",
+          "odds": "o0.5 +185",
+          "analysis": "Drake Batherson paces the Sens in shots (36) and ranks second in individual expected goals (5.69) as well as high-danger chances (19)."
         }
       ],
-      "agreement": "1/4",
+      "agreement": "1/2",
       "confidence": 210
     },
     {
-      "key": "NJD @ DAL|2026-10-28T00:00|Moneyline|DAL",
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Moneyline",
-      "selection": "DAL Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Austin Pendergrass"
-      ],
-      "odds": [
-        "-124"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Austin Pendergrass",
-          "odds": "-124",
-          "analysis": ""
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "ANA @ ANA|Prop|ducks over 6&frac12;",
-      "matchup": "ANA @ ANA",
-      "startsAt": "",
-      "market": "Prop",
-      "selection": "Ducks over 6&frac12;",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "boydsbets",
-          "name": "Boyd's Bets"
-        }
-      ],
-      "experts": [
-        "Boyd's Bets:Mike Lundin"
-      ],
-      "odds": [
-        "-120"
-      ],
-      "examples": [
-        {
-          "source": "Boyd's Bets",
-          "expert": "Mike Lundin",
-          "odds": "-120",
-          "analysis": "Show Canucks vs Ducks NHL Free Pick The Angle(s): The Vancouver Canucks' defense has completely unraveled during a 10-game winless skid, allowing 44 goals over that stretch, or 4.4 per game. They've been finding the net at a decent clip though, and they now face an Anaheim Ducks team that won five of its first six games by scoring three or more goals. Anaheim has issues of its own in the crease, with Lukas Dostal posting a rough save % and the Ducks as a team allowing 3.5 goals per game. The Ducks also return home from a five-game road trip after a 5-4 win in Philadelphia. With two shaky goaltending situations and two teams giving up chances in bunches, I expect a back-and-forth game that clears this number. The Bet: Over (3%). STUNNING 14-6-0 since Sep 30 , 2026 with top-rated (4-5%) NHL picks! Mike has a 4% NHL TOP PLAY and a Blazers/Lakers NBA BOOKIE BLA$TER posted for Tuesday."
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|macklin celebrini o0.5 goals scored",
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
+      "key": "OTT @ ANA|2026-11-02T01:00|Player Props|tim stutzle o0.5 assists",
+      "matchup": "OTT @ ANA",
+      "startsAt": "Sun, Nov 1 • 8:00 PM ET",
       "market": "Player Props",
-      "selection": "Macklin Celebrini o0.5 Goals Scored",
+      "selection": "Tim Stutzle o0.5 Assists",
       "sourceCount": 1,
       "pickCount": 1,
       "sources": [
@@ -714,333 +473,27 @@
         }
       ],
       "experts": [
-        "Covers:Neil Parker"
+        "Covers:Chris Faria"
       ],
       "odds": [
-        "o0.5 +135"
+        "o0.5 -113"
       ],
       "examples": [
         {
           "source": "Covers",
-          "expert": "Neil Parker",
-          "odds": "o0.5 +135",
-          "analysis": "The superstar has been held without a goal in consecutive games despite collecting two individual high-danger scoring chances, and Celebrini’s underlying numbers are promising, so I recommend him to find the back of the net up to 45%. His 12.5% shooting percentage is below last year’s 15.7% mark while his 1.13 individual expected goals per 60 minutes is right in line with his 1.09 ixG/60 last season."
+          "expert": "Chris Faria",
+          "odds": "o0.5 -113",
+          "analysis": "Tim Stutzle has recorded four helpers over his last two games and has at least one assist in 10 of 15 contests this season."
         }
       ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "NJD @ DAL|2026-10-28T00:00|Moneyline|NJD",
-      "matchup": "NJD @ DAL",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Moneyline",
-      "selection": "NJD Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Nick Martin"
-      ],
-      "odds": [
-        "-105"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Nick Martin",
-          "odds": "-105",
-          "analysis": ""
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|olen zellweger o1.5 shots on goal",
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "market": "Player Props",
-      "selection": "Olen Zellweger o1.5 Shots On Goal",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "covers",
-          "name": "Covers"
-        }
-      ],
-      "experts": [
-        "Covers:Todd Cordell"
-      ],
-      "odds": [
-        "o1.5 -130"
-      ],
-      "examples": [
-        {
-          "source": "Covers",
-          "expert": "Todd Cordell",
-          "odds": "o1.5 -130",
-          "analysis": "I’m backing Olen Zellweger for 2+ shots to 62%."
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BOS @ CAR|2026-10-28T00:00|Total|Over 6",
-      "matchup": "BOS @ CAR",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Total",
-      "selection": "Over 6",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Wags Wins"
-      ],
-      "odds": [
-        "-110"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Wags Wins",
-          "odds": "-110",
-          "analysis": ""
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:37|Total|Over 6.5",
-      "matchup": "BUF @ SJ",
-      "startsAt": "October 27, 2026 10:37 PM EDT",
-      "market": "Total",
-      "selection": "Over 6.5",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "wagertalk",
-          "name": "WagerTalk"
-        }
-      ],
-      "experts": [
-        "WagerTalk:Art DiCesare"
-      ],
-      "odds": [
-        "-120"
-      ],
-      "examples": [
-        {
-          "source": "WagerTalk",
-          "expert": "Art DiCesare",
-          "odds": "-120",
-          "analysis": "(21) Buffalo Sabres at (22) San Jose Sharks: Total Total Over 6.5 (-120) Both teams have been involved in high-scoring games. Buffalo: 31 goals scored and 41 allowed in 11 games. San Jose: 37 goals scored and 43 allowed in 12 games Play: OVER 6.5"
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "LA @ CHI|2026-10-28T00:00|Prop|s.knight o25.5 saves",
-      "matchup": "LA @ CHI",
-      "startsAt": "2026-10-28T00:00:00.000Z",
-      "market": "Prop",
-      "selection": "S.Knight o25.5 Saves",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "action",
-          "name": "Action Network"
-        }
-      ],
-      "experts": [
-        "Action Network:Player Prop Savant"
-      ],
-      "odds": [
-        "-105"
-      ],
-      "examples": [
-        {
-          "source": "Action Network",
-          "expert": "Player Prop Savant",
-          "odds": "-105",
-          "analysis": ""
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|Prop|sharks over 6&frac12;",
-      "matchup": "BUF @ SJ",
-      "startsAt": "",
-      "market": "Prop",
-      "selection": "Sharks over 6&frac12;",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "boydsbets",
-          "name": "Boyd's Bets"
-        }
-      ],
-      "experts": [
-        "Boyd's Bets:Dustin Hawkins"
-      ],
-      "odds": [
-        "-120"
-      ],
-      "examples": [
-        {
-          "source": "Boyd's Bets",
-          "expert": "Dustin Hawkins",
-          "odds": "-120",
-          "analysis": "Show 1 Dimer on Sabres vs Sharks over 6&frac12; -120"
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:30|Player Props|shots on goal rasmus dahlin o2.5 shots on goal",
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "market": "Player Props",
-      "selection": "Shots On Goal Rasmus Dahlin o2.5 Shots On Goal",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "covers",
-          "name": "Covers"
-        }
-      ],
-      "experts": [
-        "Covers:Neil Parker"
-      ],
-      "odds": [
-        "o2.5 -118"
-      ],
-      "examples": [
-        {
-          "source": "Covers",
-          "expert": "Neil Parker",
-          "odds": "o2.5 -118",
-          "analysis": "This shot prop is in play to 55% because Dahlin’s 7.98 shots per 60 minutes are the second-highest mark among defensemen, and the Sharks allow the second-most shots per game to blueliners. Dahlin has logged an average of 24:47 ice time per game, including 3:30 quarterbacking the No. 1 power-play, and he also sports a solid 54.4 Corsi For percentage and 56.1% shot share at five-on-five."
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:30|Moneyline|SJ",
-      "matchup": "BUF @ SJ",
-      "startsAt": "Tue, Oct 27 • 10:30 PM ET",
-      "market": "Moneyline",
-      "selection": "SJ Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "covers",
-          "name": "Covers"
-        }
-      ],
-      "experts": [
-        "Covers:Neil Parker"
-      ],
-      "odds": [
-        "+130"
-      ],
-      "examples": [
-        {
-          "source": "Covers",
-          "expert": "Neil Parker",
-          "odds": "+130",
-          "analysis": "This is an upset spot forSan Jose at the SAP Center, and I’m comfortable recommending the Sharks moneyline to 46%. Sharks goalie Yaroslav Askarov has a monster .946 save percentage with 6.09 goals saved above expected across his past two starts, and the Sabres have dropped six of eight while allowing 3.6 goals per game and ranking 21st in xGF% at five-on-five."
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "BUF @ SJ|2026-10-28T02:37|Moneyline|SJ",
-      "matchup": "BUF @ SJ",
-      "startsAt": "October 27, 2026 10:37 PM EDT",
-      "market": "Moneyline",
-      "selection": "SJ Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "wagertalk",
-          "name": "WagerTalk"
-        }
-      ],
-      "experts": [
-        "WagerTalk:Bryan Leonard"
-      ],
-      "odds": [],
-      "examples": [
-        {
-          "source": "WagerTalk",
-          "expert": "Bryan Leonard",
-          "odds": "",
-          "analysis": "22 Buffalo at San Jose The Sabres have won 7 of the last 8 meetings in this series, but do they really deserve to be this size of a road favorite? Four of their last five games had to go to overtime, and they have been outscored by 9 total goals on the season. This is the first game back from a six game trip for the host, but they have had the last two days off in order to negate that scheduling disadvantage. Buffalo has just three Power Play goals on the season, while the Sharks had five combined Power Play goals in just the past three overall games. PLAY SAN JOSE It's Customer Appreciation Day at Wagertalk and we are releasing a Rare 4% NHL Selection. Normally $25, that Best Bet is yours today for just 5 Dollars!"
-        }
-      ],
-      "agreement": "1/4",
-      "confidence": 210
-    },
-    {
-      "key": "VAN @ ANA|2026-10-28T02:07|Moneyline|VAN",
-      "matchup": "VAN @ ANA",
-      "startsAt": "October 27, 2026 10:07 PM EDT",
-      "market": "Moneyline",
-      "selection": "VAN Moneyline",
-      "sourceCount": 1,
-      "pickCount": 1,
-      "sources": [
-        {
-          "id": "wagertalk",
-          "name": "WagerTalk"
-        }
-      ],
-      "experts": [
-        "WagerTalk:Carmine Bianco"
-      ],
-      "odds": [],
-      "examples": [
-        {
-          "source": "WagerTalk",
-          "expert": "Carmine Bianco",
-          "odds": "",
-          "analysis": "NHL - Vancouver Canucks at Anaheim Ducks Game Thoughts: This one's going to require some nerves but we'll look for the Canucks to pull off the upset here at the Honda Center. Vancouver comes in at 2-10-1 after winning 2 of their first 3 but have been competitive with their biggest drawback being 3rd periods. This matchup though sees them face a Ducks team coming home off a 5 game East Coast trip where they went 1-4 and they've lost 5 of 6. The series in recent years has favored Vancouver with the Canucks going 13-2 their last 15 meetings and wins in 7 of the last 8 at the Honda Center. The play is Vancouver Canucks +171"
-        }
-      ],
-      "agreement": "1/4",
+      "agreement": "1/2",
       "confidence": 210
     }
   ],
   "counts": {
     "sources": 6,
-    "activeSources": 4,
-    "picks": 23,
-    "consensus": 20
+    "activeSources": 2,
+    "picks": 10,
+    "consensus": 9
   }
 }

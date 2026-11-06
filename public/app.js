@@ -4,7 +4,8 @@ const sports = {
   nfl: { label: "NFL", sourceUrl: "https://www.covers.com/picks/nfl" },
   nba: { label: "NBA", sourceUrl: "https://www.covers.com/picks/nba" },
   nhl: { label: "NHL", sourceUrl: "https://www.covers.com/picks/nhl" },
-  ncaaf: { label: "College Football", sourceUrl: "https://www.covers.com/picks/ncaaf" }
+  ncaaf: { label: "College Football", sourceUrl: "https://www.covers.com/picks/ncaaf" },
+  ncaab: { label: "College Basketball", sourceUrl: "https://www.covers.com/picks/ncaab" }
 };
 
 const sportSlugs = new Set(Object.keys(sports));

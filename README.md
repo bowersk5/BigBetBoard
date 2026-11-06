@@ -1,12 +1,12 @@
 # BigBetBoard
 
-A zero-dependency Node.js dashboard that gathers public betting picks, normalizes them into a shared format, and highlights agreement between sources for NFL, NBA, NHL, and college football.
+A zero-dependency Node.js dashboard that gathers public betting picks, normalizes them into a shared format, and highlights agreement between sources for NFL, NBA, NHL, college football, and college basketball.
 
 The production site is generated into `public/` and deployed through GitHub Pages. The local server uses the same frontend while providing live API endpoints for refreshing source data.
 
 ## Features
 
-- Separate NFL, NBA, NHL, and college-football pages.
+- Separate NFL, NBA, NHL, college-football, and college-basketball pages.
 - Consensus cards grouped by matchup, market, and selection.
 - Market views for Moneyline, Total, Spread, Player Props, Prop, and Parlay when those markets are available. NFL, NBA, and NHL player props have their own view.
 - Game start times when supplied by a source.
@@ -58,6 +58,15 @@ Source configuration and parsers live in `src/consensus.js`.
 - [WagerTalk](https://www.wagertalk.com/free-sports-picks/college-football)
 - [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
 
+### College Basketball (NCAAB)
+
+- [Covers](https://www.covers.com/picks/ncaab)
+- [Pickswise](https://www.pickswise.com/college-basketball/picks/)
+- [Action Network](https://www.actionnetwork.com/ncaab/picks/)
+- [BettingPros](https://www.bettingpros.com/)
+- [WagerTalk](https://www.wagertalk.com/free-sports-picks/college-basketball)
+- [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
+
 Covers also supplies each sport's standalone `picks.json` payload. When a Covers page links to expanded matchup picks, the build follows those pages and merges their cards into the league-page results.
 
 ## Requirements
@@ -91,14 +100,17 @@ PORT=4000 npm start
 | `/nba/` | NBA dashboard |
 | `/nhl/` | NHL dashboard |
 | `/ncaaf/` | College Football dashboard |
+| `/ncaab/` | College Basketball dashboard |
 | `/api/picks?sport=nfl` | Live Covers NFL payload |
 | `/api/picks?sport=nba` | Live Covers NBA payload |
 | `/api/picks?sport=nhl` | Live Covers NHL payload |
 | `/api/picks?sport=ncaaf` | Live Covers College Football payload |
+| `/api/picks?sport=ncaab` | Live Covers College Basketball payload |
 | `/api/consensus?sport=nfl` | Live multi-source NFL consensus |
 | `/api/consensus?sport=nba` | Live multi-source NBA consensus |
 | `/api/consensus?sport=nhl` | Live multi-source NHL consensus |
 | `/api/consensus?sport=ncaaf` | Live multi-source College Football consensus |
+| `/api/consensus?sport=ncaab` | Live multi-source College Basketball consensus |
 
 Add `refresh=1` to an API URL to bypass the local server's daily in-memory cache.
 
@@ -153,6 +165,9 @@ public/nhl/index.html
 public/data/ncaaf/picks.json
 public/data/ncaaf/consensus.json
 public/ncaaf/index.html
+public/data/ncaab/picks.json
+public/data/ncaab/consensus.json
+public/ncaab/index.html
 ```
 
 The root data files belong to NFL. Other sport output lives under `public/data/<sport>/`.

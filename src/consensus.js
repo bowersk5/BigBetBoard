@@ -56,6 +56,20 @@ export const sports = {
       { id: "wagertalk", name: "WagerTalk",       url: "https://www.wagertalk.com/free-sports-picks/college-football", parser: parseWagerTalkSource, minExpectedPicks: 0 },
       { id: "boydsbets", name: "Boyd's Bets",     url: "https://www.boydsbets.com/free-sports-picks/",      parser: parseBoydsBetsSource, minExpectedPicks: 0 }
     ]
+  },
+  ncaab: {
+    id: "ncaab",
+    label: "College Basketball",
+    minExpectedPicks: 0,
+    pickswisePath: "/college-basketball/picks/",
+    sources: [
+      { id: "covers",    name: "Covers",         url: "https://www.covers.com/picks/ncaab",                parser: parseCoversSource },
+      { id: "pickswise", name: "Pickswise",      url: "https://www.pickswise.com/college-basketball/picks/", parser: parsePickswiseSource },
+      { id: "action",    name: "Action Network", url: "https://www.actionnetwork.com/ncaab/picks/",         parser: parseActionSource },
+      { id: "bettingpros", name: "BettingPros",   url: "https://www.bettingpros.com/",                      parser: parseBettingProsSource, minExpectedPicks: 0 },
+      { id: "wagertalk", name: "WagerTalk",       url: "https://www.wagertalk.com/free-sports-picks/college-basketball", parser: parseWagerTalkSource, minExpectedPicks: 0 },
+      { id: "boydsbets", name: "Boyd's Bets",     url: "https://www.boydsbets.com/free-sports-picks/",      parser: parseBoydsBetsSource, minExpectedPicks: 0 }
+    ]
   }
 };
 
@@ -437,8 +451,12 @@ function pickswiseMarketFromSelection(selection = "") {
 
 function pickswiseHasNoPicks(html, sport) {
   const label = sportConfig(sport).label;
-  const ncaafLabel = sport === "ncaaf" ? "|NCAA(?: Men's)? Football" : "";
-  const noPicksPattern = new RegExp(`no\\s+(?:${label}${ncaafLabel}|National \\w+(?: \\w+)*)\\s+(?:Picks|Best Bets)`, "i");
+  const collegeLabel = sport === "ncaaf"
+    ? "|NCAA(?: Men's)? Football"
+    : sport === "ncaab"
+      ? "|NCAA(?: Men's)? Basketball"
+      : "";
+  const noPicksPattern = new RegExp(`no\\s+(?:${label}${collegeLabel}|National \\w+(?: \\w+)*)\\s+(?:Picks|Best Bets)`, "i");
   return noPicksPattern.test(`${stripHtml(html)} ${readNextFlightPayload(html)}`);
 }
 
@@ -598,7 +616,8 @@ function parseBoydsBetsSource(html, config) {
     nfl: ["NFL"],
     nhl: ["NHL"],
     nba: ["NBA"],
-    ncaaf: ["NCAA-F", "NCAAF", "College Football"]
+    ncaaf: ["NCAA-F", "NCAAF", "College Football"],
+    ncaab: ["NCAA-B", "NCAAB", "College Basketball"]
   }[config.id] || [];
   const picks = [];
   const rows = html.match(/<tr\b[\s\S]*?<\/tr>/gi) || [];
