@@ -7,15 +7,15 @@ The production site is generated into `public/` and deployed through GitHub Page
 ## Features
 
 - Separate NFL, NBA, NHL, college-football, and college-basketball pages.
-- Consensus cards grouped by matchup, market, and selection.
-- Market views for Moneyline, Total, Spread, Player Props, Prop, and Parlay when those markets are available. NFL, NBA, and NHL player props have their own view.
+- One card per game, with its distinct picks and source agreement listed inside the card.
+- An **All** view plus market filters for Moneyline, Total, Spread, Player Props, and Prop when those markets are available. NFL, NBA, and NHL player props have their own view.
 - Game start times when supplied by a source.
 - Source agreement, expert counts, odds samples, and expandable analysis.
-- A collapsible parlay slip with combined American odds and estimated payout.
+- Suggested two and three pick parlays based on source agreement across different games.
 - Light and dark themes saved in local storage.
 - A stale-data warning after generated data is more than 10 hours old.
 
-There is no combined **All** market view. The first available market opens automatically, and each market displays every upcoming card for that market. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
+The **All** view opens automatically and shows every upcoming pick grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
 
 ## Sports and Sources
 
@@ -237,7 +237,7 @@ Generated data and sport subpages are ignored by Git because CI rebuilds them fo
 ```
 
 - `public/index.html` is the NFL page and template for generated sport subpages.
-- `public/app.js` selects the current sport, loads data, renders market filters, and manages the parlay and theme controls.
+- `public/app.js` selects the current sport, loads data, renders market filters and suggested parlays, and manages the theme controls.
 - `scripts/generateStaticData.js` fetches sources and produces deployable static files.
 - `src/consensus.js` defines sports, source parsers, normalization, and consensus ranking.
 - `src/coversParser.js` handles Covers league and expanded matchup markup.

@@ -477,7 +477,7 @@ body.parlay-open {
 .page-layout {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 36px clamp(16px, 3vw, 40px) 80px;
+  padding: 28px clamp(16px, 3vw, 40px) 48px;
   display: block;
 }
 
@@ -1544,16 +1544,81 @@ body {
   box-shadow: none;
 }
 
+.suggested-parlays {
+  margin: 0 0 1.25rem;
+}
+
+.suggested-parlays__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.suggested-parlays__heading h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.suggested-parlays__heading p,
+.suggested-parlays__empty {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.suggested-parlays__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.75rem;
+}
+
+.suggested-parlay {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.suggested-parlay h4 {
+  margin-bottom: 0.45rem;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.suggested-parlay ol {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.15rem;
+}
+
+.suggested-parlay li {
+  padding-left: 0.2rem;
+  font-size: 0.78rem;
+}
+
+.suggested-parlay li span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.68rem;
+}
+
+.suggested-parlays__empty { margin-bottom: 1rem; }
+
 .consensus-stack,
 .pick-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
 }
 
 .consensus-card,
 .pick-card {
-  min-height: 20rem;
-  padding: 2rem;
+  min-height: 0;
+  padding: 1.35rem;
   border: 0;
   border-radius: 4px;
   background: var(--surface-2);
@@ -1583,12 +1648,12 @@ body {
 }
 
 .consensus-game-card {
-  grid-column: span 1;
+  grid-column: auto;
   min-height: auto;
 }
 
 .consensus-game-card.has-multiple-picks {
-  grid-column: span 2;
+  grid-column: auto;
 }
 
 .consensus-game-card__header {
@@ -1596,7 +1661,7 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.9rem;
 }
 
 .consensus-game-matchup {
@@ -1627,11 +1692,11 @@ body {
 
 .consensus-game-picks {
   display: grid;
-  gap: 1rem;
+  gap: 0.65rem;
 }
 
 .consensus-game-pick {
-  padding-top: 1rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--border);
 }
 
@@ -1641,19 +1706,21 @@ body {
 }
 
 .consensus-game-pick .consensus-card__header {
-  margin-bottom: 1rem;
+  margin-bottom: 0.55rem;
 }
 
 .consensus-game-pick .consensus-selection {
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
 }
 
 .consensus-game-pick .consensus-meta {
   margin-top: 0;
 }
 
-.consensus-card__header { margin-bottom: 2rem; }
-.agree-num { font-size: 2rem; font-weight: 900; }
+.consensus-card__header { margin-bottom: 1rem; }
+.agree-num { font-size: 1.35rem; font-weight: 900; }
 
 .consensus-selection,
 .pick-selection {
@@ -1672,8 +1739,8 @@ body {
   letter-spacing: 0.08em;
 }
 
-.consensus-meta { margin-top: auto; padding-top: 1.25rem; }
-.consensus-actions { margin-top: 1.25rem; }
+.consensus-meta { margin-top: 0; padding-top: 0.45rem; }
+.consensus-actions { margin-top: 0.65rem; }
 .badge { border-radius: 4px; }
 
 .parlay-drawer {
@@ -1695,9 +1762,9 @@ body {
 
 @media (max-width: 980px) {
   .consensus-stack,
-  .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   .header-inner { align-items: flex-start; }
-  .consensus-game-card.has-multiple-picks { grid-column: span 2; }
+  .consensus-game-card.has-multiple-picks { grid-column: auto; }
 }
 
 @media (max-width: 736px) {
@@ -1706,6 +1773,7 @@ body {
   .page-layout { padding-top: 2.5rem; }
   .consensus-stack,
   .pick-grid { gap: 1.25rem; }
+  .suggested-parlays__heading { align-items: flex-start; flex-direction: column; gap: 0.15rem; }
   .consensus-card:hover,
   .pick-card:hover { transform: none; }
 }
@@ -1714,7 +1782,7 @@ body {
   .consensus-stack,
   .pick-grid { grid-template-columns: 1fr; }
   .section-title { font-size: 2.4rem; }
-  .consensus-card { min-height: 17rem; padding: 1.5rem; }
-  .consensus-game-card.has-multiple-picks { grid-column: span 1; }
+  .consensus-card { min-height: 0; padding: 1.15rem; }
+  .consensus-game-card.has-multiple-picks { grid-column: auto; }
   .theme-toggle__text { display: none; }
 }

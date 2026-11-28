@@ -14,8 +14,6 @@ const state = {
   sport: currentSport(),
   consensus: [],
   activeMarket: "",
-  // Each parlay item stores: key, selection, matchup, market, and odds.
-  parlay: [],
   theme: currentTheme(),
   expiryTimer: null
 };
@@ -38,14 +36,7 @@ const els = {
   marketFilters: document.querySelector("#marketFilters"),
   themeToggle: document.querySelector("#themeToggle"),
   themeToggleText: document.querySelector("#themeToggleText"),
-  parlayDrawer: document.querySelector("#parlayDrawer"),
-  parlayCount: document.querySelector("#parlayCount"),
-  parlayList: document.querySelector("#parlayList"),
-  parlayOdds: document.querySelector("#parlayOdds"),
-  parlayPayout: document.querySelector("#parlayPayout"),
-  parlayStake: document.querySelector("#parlayStake"),
-  clearParlay: document.querySelector("#clearParlay"),
-  parlayToggle: document.querySelector("#parlayToggle")
+  suggestedParlays: document.querySelector("#suggestedParlays")
 };
 
 // Set up the saved light or dark theme.
@@ -113,6 +104,7 @@ async function loadConsensus(refresh = false) {
 
     checkStale(consensusData.generatedAt);
     renderMarketFilters();
+    renderSuggestedParlays();
     renderConsensus();
 
     els.consensusIntro.textContent = consensusSummary(consensusData);
@@ -133,7 +125,8 @@ function checkStale(generatedAt) {
 
 // Build the market filter buttons from the available picks.
 
-const MARKET_ORDER = ["Moneyline", "Total", "Spread", "Player Props", "Prop", "Parlay"];
+const MARKET_ORDER = ["Moneyline", "Total", "Spread", "Player Props", "Prop"];
+const ALL_MARKETS = "All";
 
 function availableMarkets() {
   const seen = new Set(visibleConsensusPicks().map((p) => p.market || "Other"));
@@ -141,14 +134,14 @@ function availableMarkets() {
   const remaining = [...seen]
     .filter((market) => !MARKET_ORDER.includes(market))
     .sort((a, b) => a.localeCompare(b));
-  return [...ordered, ...remaining];
+  return [ALL_MARKETS, ...ordered, ...remaining];
 }
 
 function renderMarketFilters() {
   if (!els.marketFilters) return;
   const markets = availableMarkets();
   if (!markets.includes(state.activeMarket)) {
-    state.activeMarket = markets[0] || "";
+    state.activeMarket = ALL_MARKETS;
   }
 
   els.marketFilters.replaceChildren(...markets.map((market) => {
@@ -175,15 +168,9 @@ function renderMarketFilters() {
 
 function renderConsensus() {
   const visiblePicks = visibleConsensusPicks();
-  const hasAgreement = visiblePicks.some((p) => p.sourceCount > 1);
-  const marketPicks = visiblePicks.filter((p) => (p.market || "Other") === state.activeMarket);
-  const filtered = sortByStartTime(
-    marketPicks.filter((p) => p.sourceCount > 1 || !hasAgreement)
-  );
-
-  const fallback = sortByStartTime(marketPicks);
-
-  const picks = filtered.length ? filtered : fallback;
+  const picks = sortByStartTime(visiblePicks.filter((p) => (
+    state.activeMarket === ALL_MARKETS || (p.market || "Other") === state.activeMarket
+  )));
 
   els.consensusList.innerHTML = "";
   els.pickCount.textContent = picks.length;
@@ -200,9 +187,8 @@ function renderConsensus() {
     const node = els.consensusTemplate.content.cloneNode(true);
     const card = node.querySelector(".consensus-card");
     card.style.animationDelay = `${i * 40}ms`;
-    card.setAttribute("data-market", game.picks[0].market || "Other");
+    card.setAttribute("data-market", state.activeMarket === ALL_MARKETS ? ALL_MARKETS : (game.picks[0].market || "Other"));
     card.classList.toggle("has-multiple-picks", game.picks.length > 1);
-    card.classList.toggle("in-parlay", game.picks.some((pick) => state.parlay.some((p) => p.key === pick.key)));
 
     node.querySelector(".matchup").textContent = game.matchup;
     const startTime = node.querySelector(".start-time");
@@ -221,20 +207,38 @@ function renderConsensus() {
 }
 
 function groupPicksByGame(picks) {
-  const games = new Map();
+  const gamesByMatchup = new Map();
+  const toleranceMs = 2 * 60 * 60 * 1000;
+
   picks.forEach((pick) => {
     const matchup = pick.matchup || "Matchup unavailable";
-    const key = `${matchup}|${pick.startsAt || ""}`;
-    if (!games.has(key)) games.set(key, { matchup, startsAt: pick.startsAt, picks: [] });
-    games.get(key).picks.push(pick);
+    const matchupKey = matchup.trim().toLowerCase().replace(/\s+/g, " ");
+    const timestamp = startTimeMillis(pick.startsAt);
+    const candidates = gamesByMatchup.get(matchupKey) || [];
+    let game = Number.isFinite(timestamp)
+      ? candidates.find((candidate) => Number.isFinite(candidate.timestamp) && Math.abs(candidate.timestamp - timestamp) <= toleranceMs)
+      : candidates.length === 1 ? candidates[0] : null;
+
+    if (!game && Number.isFinite(timestamp)) {
+      game = candidates.find((candidate) => !Number.isFinite(candidate.timestamp));
+    }
+
+    if (!game) {
+      game = { matchup, startsAt: pick.startsAt, timestamp, picks: [] };
+      candidates.push(game);
+      gamesByMatchup.set(matchupKey, candidates);
+    }
+
+    game.picks.push(pick);
+    if (!game.startsAt && pick.startsAt) game.startsAt = pick.startsAt;
   });
-  return [...games.values()];
+
+  return [...gamesByMatchup.values()].flat();
 }
 
 function createPickRow(pick) {
   const row = document.createElement("section");
   const market = pick.market || "Other";
-  const inParlay = state.parlay.some((p) => p.key === pick.key);
   row.className = "consensus-game-pick";
   row.setAttribute("data-market", market);
   row.innerHTML = `
@@ -251,7 +255,6 @@ function createPickRow(pick) {
     <p class="full-analysis" hidden></p>
     <div class="consensus-actions">
       <button class="expand-analysis text-btn" hidden>Read analysis ↓</button>
-      <button class="add-parlay-btn parlay-add-btn">${inParlay ? "− Remove" : "+ Parlay"}</button>
     </div>`;
 
   const fullAnalysis = pick.examples?.find((example) => example.analysis)?.analysis || "";
@@ -267,13 +270,8 @@ function createPickRow(pick) {
     });
   }
 
-  const parlayBtn = row.querySelector(".add-parlay-btn");
-  parlayBtn.classList.toggle("in-parlay", inParlay);
-  parlayBtn.addEventListener("click", () => toggleParlay(pick));
   return row;
 }
-
-// Keep the parlay slip in sync with selected picks.
 
 function sortByStartTime(picks) {
   return [...picks].sort((a, b) => {
@@ -310,7 +308,7 @@ function scheduleNextExpiry() {
   state.expiryTimer = setTimeout(() => {
     renderMarketFilters();
     renderConsensus();
-    renderParlayDrawer();
+    renderSuggestedParlays();
   }, Math.min(Math.max(0, nextStart - now + 1000), MAX_TIMEOUT_MS));
 }
 
@@ -319,82 +317,36 @@ function startTimeMillis(value) {
   return Number.isNaN(parsed) ? Number.POSITIVE_INFINITY : parsed;
 }
 
-function toggleParlay(pick) {
-  const idx = state.parlay.findIndex((p) => p.key === pick.key);
-  if (idx >= 0) {
-    state.parlay.splice(idx, 1);
-  } else {
-    state.parlay.push({
-      key: pick.key,
-      selection: pick.selection,
-      matchup: pick.matchup,
-      market: pick.market,
-      odds: pick.odds?.[0] || ""
-    });
-  }
-  renderConsensus();
-  renderParlayDrawer();
-}
+function renderSuggestedParlays() {
+  if (!els.suggestedParlays) return;
+  const ranked = [...visibleConsensusPicks()].sort((a, b) =>
+    (b.sourceCount || 0) - (a.sourceCount || 0) ||
+    (b.confidence || 0) - (a.confidence || 0) ||
+    (b.pickCount || 0) - (a.pickCount || 0)
+  );
+  const bestByGame = groupPicksByGame(ranked).map((game) => game.picks[0]);
 
-function renderParlayDrawer() {
-  if (!els.parlayDrawer) return;
+  const suggestions = [
+    { title: "Top 2 picks", size: 2, picks: bestByGame.slice(0, 2) },
+    { title: "Top 3 picks", size: 3, picks: bestByGame.slice(0, 3) }
+  ].filter((suggestion) => suggestion.picks.length === suggestion.size);
 
-  const count = state.parlay.length;
-  els.parlayCount.textContent = count;
-  els.parlayDrawer.hidden = count === 0;
-
-  if (count === 0) return;
-
-  // Render each pick in the slip.
-  els.parlayList.innerHTML = state.parlay.map((leg, i) => `
-    <div class="parlay-leg">
-      <div class="parlay-leg__info">
-        <span class="parlay-leg__selection">${escapeHtml(leg.selection)}</span>
-        <span class="parlay-leg__matchup">${escapeHtml(leg.matchup)}</span>
-      </div>
-      <div class="parlay-leg__right">
-        ${leg.odds ? `<span class="parlay-leg__odds">${escapeHtml(leg.odds)}</span>` : ""}
-        <button class="parlay-remove" data-idx="${i}" aria-label="Remove">✕</button>
-      </div>
+  els.suggestedParlays.innerHTML = suggestions.length ? `
+    <div class="suggested-parlays__heading">
+      <h3>Suggested Parlays</h3>
+      <p>Built from the strongest source agreement across different games.</p>
     </div>
-  `).join("");
-
-  els.parlayList.querySelectorAll(".parlay-remove").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.parlay.splice(Number(btn.dataset.idx), 1);
-      renderConsensus();
-      renderParlayDrawer();
-    });
-  });
-
-  // Calculate combined American odds and estimated profit.
-  const combinedDecimal = state.parlay.reduce((acc, leg) => {
-    const decimal = americanToDecimal(leg.odds);
-    return decimal ? acc * decimal : acc;
-  }, 1);
-
-  const combinedAmerican = decimalToAmerican(combinedDecimal);
-  els.parlayOdds.textContent = combinedAmerican || "—";
-
-  const stake = parseFloat(els.parlayStake?.value) || 100;
-  const payout = ((combinedDecimal - 1) * stake).toFixed(2);
-  els.parlayPayout.textContent = isFinite(payout) && combinedDecimal > 1
-    ? `$${Number(payout).toLocaleString()} profit on $${stake}`
-    : "—";
-}
-
-function americanToDecimal(odds) {
-  const n = parseFloat(odds);
-  if (!isFinite(n) || n === 0) return null;
-  return n > 0 ? n / 100 + 1 : 100 / Math.abs(n) + 1;
-}
-
-function decimalToAmerican(decimal) {
-  if (!isFinite(decimal) || decimal <= 1) return "";
-  const american = decimal >= 2
-    ? `+${Math.round((decimal - 1) * 100)}`
-    : `-${Math.round(100 / (decimal - 1))}`;
-  return american;
+    <div class="suggested-parlays__grid">
+      ${suggestions.map((suggestion) => `
+        <article class="suggested-parlay">
+          <h4>${escapeHtml(suggestion.title)}</h4>
+          <ol>${suggestion.picks.map((pick) => `
+            <li><strong>${escapeHtml(pick.selection)}</strong><span>${escapeHtml(pick.matchup)}</span></li>
+          `).join("")}</ol>
+        </article>
+      `).join("")}
+    </div>
+  ` : `<div class="suggested-parlays__empty">Suggested parlays appear when picks are available from at least two games.</div>`;
 }
 
 // Shared helper functions.
@@ -512,25 +464,5 @@ renderSportChrome();
 applyTheme(state.theme);
 els.refreshButton.addEventListener("click", () => loadConsensus(true));
 els.themeToggle?.addEventListener("click", toggleTheme);
-
-if (els.clearParlay) {
-  els.clearParlay.addEventListener("click", () => {
-    state.parlay = [];
-    renderConsensus();
-    renderParlayDrawer();
-  });
-}
-
-if (els.parlayStake) {
-  els.parlayStake.addEventListener("input", renderParlayDrawer);
-}
-
-if (els.parlayToggle) {
-  els.parlayToggle.setAttribute("aria-expanded", String(!els.parlayDrawer.classList.contains("is-collapsed")));
-  els.parlayToggle.addEventListener("click", () => {
-    const collapsed = els.parlayDrawer.classList.toggle("is-collapsed");
-    els.parlayToggle.setAttribute("aria-expanded", String(!collapsed));
-  });
-}
 
 loadConsensus();
