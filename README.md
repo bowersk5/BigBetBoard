@@ -15,7 +15,9 @@ The production site is generated into `public/` and deployed through GitHub Page
 - Light and dark themes saved in local storage.
 - A stale-data warning after generated data is more than 10 hours old.
 
-The **All** view opens automatically and shows every upcoming pick grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
+The **All** view opens automatically and shows every upcoming pick grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. If sources report start times within two hours of each other for the same matchup, their picks appear in the same card; games farther apart remain separate for doubleheaders. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
+
+Suggested parlays show a two-pick and three-pick option when enough games are available. They select one pick per game, favoring source agreement first, followed by consensus confidence and expert-pick count.
 
 ## Sports and Sources
 
@@ -141,13 +143,13 @@ Every source pick is normalized to a shared shape containing:
 - analysis
 - source
 
-Normalized picks sharing the same matchup, market, and selection become one consensus entry. Confidence ranking favors:
+Normalized picks sharing the same event, market, and selection become one consensus entry. The event key includes the parsed start time to preserve doubleheaders. The browser then groups those consensus entries into game cards by matchup, combining start times within two hours. Confidence ranking favors:
 
 1. Agreement across unique sources.
 2. Agreement across unique experts.
 3. A small recency bonus for picks published within four hours.
 
-When a market contains cross-source agreement, the UI prioritizes those entries. If none agree, it falls back to the highest-ranked single-source entries. Visible cards are listed by game start time and are removed once that start time passes.
+The UI displays all upcoming consensus entries in the selected market (or every market in **All**), ordered by game start time. Picks are removed after their start time passes. Suggested parlays are chosen from upcoming entries across all markets and use at most one pick from each displayed game.
 
 ## Generated Data
 
@@ -220,13 +222,15 @@ Generated data and sport subpages are ignored by Git because CI rebuilds them fo
 ├── public/
 │   ├── app.js
 │   ├── index.html
-│   └── styles.css
+│   ├── styles.css
+│   └── timeUtils.js
 ├── scripts/
 │   └── generateStaticData.js
 ├── src/
 │   ├── consensus.js
 │   ├── coversParser.js
 │   ├── postingTimes.js
+│   ├── sportPageHtml.js
 │   └── utils.js
 ├── test/
 │   ├── consensus.test.js

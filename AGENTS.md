@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository. Humans should read `RE
 
 ## Project Overview
 
-**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for NFL, NBA, NHL, and college football (NCAAF).
+**BigBetBoard** is a zero-dependency Node.js dashboard that scrapes public betting picks from several sites, normalizes them into one shape, and highlights cross-source agreement for NFL, NBA, NHL, college football (NCAAF), and college basketball (NCAAB).
 
 - Production: static files generated into `public/` and deployed to GitHub Pages by `.github/workflows/pages.yml`.
 - Local: `server.js` serves the same frontend plus live `/api/*` endpoints.
@@ -30,7 +30,7 @@ src/coversParser.js   Covers league pages + expanded matchup markup -> games/pic
 src/consensus.js      sport/source config, per-source parsers, normalizePick, buildConsensus
 src/postingTimes.js   first-seen posting-time tracking and report
 src/sportPageHtml.js  patches public/index.html into /<sport>/index.html
-public/app.js         browser UI (market filters, cards, parlay slip, theme)
+public/app.js         browser UI (market filters, game cards, suggested parlays, theme)
 public/timeUtils.js   start-time parsing shared by server AND browser
 public/index.html     NFL page and template for all other sport pages
 public/styles.css     styles (a "Phantom" theme layer overrides the earlier base styles)
@@ -44,7 +44,8 @@ test/*.test.js        node:test suites
 1. `fetchHtml` pulls each source page. Covers is fetched once, plus each game's expanded matchup page (wrapped in `<!-- COVERS_EXPANDED_START ... -->` markers by `wrapExpandedPage`).
 2. Each source parser in `src/consensus.js` returns raw picks, passed through `normalizePick` into the shared shape: `matchup, startsAt, eventKey, market, selection, odds, expert, analysis, made, key`.
 3. `buildConsensus` groups by `key` (`eventKey|market|selectionKey`) and ranks by confidence.
-4. The frontend loads `data/consensus.json` (NFL) or `data/<sport>/consensus.json`, filters to unstarted games, and renders one card per game, grouped by market tab.
+4. The frontend loads `data/consensus.json` (NFL) or `data/<sport>/consensus.json`, filters to unstarted games, and renders one card per game. The **All** view shows every market; market filters keep only matching pick rows inside each game card.
+5. Suggested two- and three-pick parlays use the highest-ranked pick from distinct games, ranked by source count, confidence, and expert-pick count.
 
 ## Conventions
 
@@ -81,7 +82,7 @@ Market normalization lives in `normalizeMarket` / `isPlayerProp` (`src/consensus
 ## Gotchas
 
 - **`public/timeUtils.js` is imported by `src/consensus.js`** via a relative path, even though it lives in `public/`. It must stay browser-loadable ES module code (no Node imports). Change it in one place only.
-- **Event identity matters.** `canonicalEventKey` appends the start time (to the minute, UTC) so doubleheaders do not merge. A source with no parseable start time will not join a timed game; that is intentional (a missed agreement beats a wrong one).
+- **Event identity matters.** `canonicalEventKey` appends the start time (to the minute, UTC) so consensus entries for doubleheaders do not merge. The browser groups displayed cards by normalized matchup and joins source entries whose parsed start times are within two hours, so small schedule discrepancies do not create duplicate game cards; larger gaps remain separate for doubleheaders. Unknown-time picks join a single matching game when possible.
 - **Team abbreviations are inconsistent across sources.** Use `normalizeTeamAbbr`, `teamAliases` (global), `sportTeamAliases` (per sport, e.g. `CHI`/`LA`/`NY` mean different teams in MLB vs elsewhere), `teamNameAliases`, and `sportTeamNameAliases` (NFL names that collide with MLB/NHL names, like Cardinals, Giants, Jets, Panthers, Rangers). Alias lookups use substring matching on lowercase names, so order matters; put more specific names first.
 - **Confidence scoring** is `sourceCount * 200 + pickCount * 10 + 50 if recent`. Cross-source agreement is deliberately dominant; do not change weights without updating the doc comment on `buildConsensus` and its tests.
 - **Covers filtering:** `isTodayExpertPick` keeps only human-analyst Covers picks published on the current Eastern day. Unknown `made` formats are kept on purpose so a markup change does not silently drop the source.
