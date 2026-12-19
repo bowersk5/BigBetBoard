@@ -91,6 +91,7 @@ Market normalization lives in `normalizeMarket` / `isPlayerProp` (`src/consensus
 - **Do not reintroduce the retired `history/` snapshot archive.** Posting-time observations live in `.tracking/posting-times.json`, persisted between CI runs by the Actions cache.
 - **Schedule coupling:** the stale-data threshold (`STALE_THRESHOLD_HOURS = 10` in `public/app.js`), the cron in `pages.yml` (hourly 10:17-23:17 UTC), the stale banner text in `index.html`, and the README all describe the same cadence. Change them together.
 - **Client-side local detection:** `consensusUrl` in `public/app.js` uses `/api/consensus` only on `localhost`/`127.0.0.1`; everywhere else it reads the static JSON files, resolving the site root so GitHub Pages project subpaths work.
+- **Refresh behavior:** the Refresh button bypasses the server's daily cache with `refresh=1` locally and adds a timestamp to static JSON URLs in production. Static refreshes only bust cached data; they do not scrape or regenerate it.
 - **Escaping:** all dynamic text rendered via `innerHTML` in `public/app.js` must go through `escapeHtml`. Scraped content is untrusted.
 - **Scraping etiquette:** keep the per-request timeout and the existing request volume. Do not add aggressive retries or parallelism against source sites.
 
