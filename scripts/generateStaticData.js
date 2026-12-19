@@ -1,14 +1,15 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseCoversPicks } from "../src/coversParser.js";
+import { fileURLToPath } from "node:url";
+import { fetchCoversHtmlWithExpandedPages, parseCoversPicks } from "../src/coversParser.js";
 import { fetchConsensus, sports } from "../src/consensus.js";
-import { fetchHtml } from "../src/utils.js";
 import { buildPostingTimeReport, trackPostingTimes } from "../src/postingTimes.js";
 import { patchSportPageHtml } from "../src/sportPageHtml.js";
 
-const publicDir = join(process.cwd(), "public");
+const rootDir = fileURLToPath(new URL("..", import.meta.url));
+const publicDir = join(rootDir, "public");
 const outputDir = join(publicDir, "data");
-const trackingFile = join(process.cwd(), ".tracking", "posting-times.json");
+const trackingFile = join(rootDir, ".tracking", "posting-times.json");
 const postingTimesFile = join(outputDir, "posting-times.json");
 
 async function main() {
@@ -21,7 +22,7 @@ async function main() {
     trackingHistory = await writeSportData(config, sportDir, trackingHistory);
   }
 
-  await mkdir(join(process.cwd(), ".tracking"), { recursive: true });
+  await mkdir(join(rootDir, ".tracking"), { recursive: true });
   await writeFile(trackingFile, `${JSON.stringify(trackingHistory, null, 2)}\n`);
   await writeFile(postingTimesFile, `${JSON.stringify(buildPostingTimeReport(trackingHistory), null, 2)}\n`);
 
@@ -39,23 +40,33 @@ async function writeSportData(config, sportDir, trackingHistory) {
   const consensusFile = join(sportDir, "consensus.json");
 
   // Fetch Covers once so picks.json and consensus.json use the same page data.
-  const html = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id);
+  // Isolate Covers failures so one sport or outage never aborts the whole build.
+  let html = "";
+  try {
+    html = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id, {
+      onExpandedError: (url, error) => {
+        console.warn(`[covers/${config.id}] Expanded picks fetch failed for ${url}: ${error.message}`);
+      }
+    });
+    const parsed = parseCoversPicks(html, { sport: config.id, sourceUrl: coversSource.url });
+    const payload = {
+      ...parsed,
+      sport: config.id,
+      sportLabel: config.label,
+      fetchedAt: new Date().toISOString(),
+      sourceUrl: coversSource.url
+    };
 
-  const parsed = parseCoversPicks(html, { sport: config.id, sourceUrl: coversSource.url });
-  const payload = {
-    ...parsed,
-    sport: config.id,
-    sportLabel: config.label,
-    fetchedAt: new Date().toISOString(),
-    sourceUrl: coversSource.url
-  };
-
-  await writeFile(outputFile, `${JSON.stringify(payload, null, 2)}\n`);
-  console.log(`Wrote ${payload.picks.length} parsed ${config.label} expert picks (${payload.counts.expertPicks} listed) to ${outputFile}`);
+    await writeFile(outputFile, `${JSON.stringify(payload, null, 2)}\n`);
+    console.log(`Wrote ${payload.picks.length} parsed ${config.label} expert picks (${payload.counts.expertPicks} listed) to ${outputFile}`);
+  } catch (error) {
+    console.error(`${config.label} Covers fetch failed — writing empty placeholder:`, error.message);
+    await writeFile(outputFile, `${JSON.stringify(emptyPicks(config, coversSource.url), null, 2)}\n`);
+  }
 
   // If a consensus source fails, still publish the Covers picks.
   try {
-    const consensus = await fetchConsensus({ sport: config.id, coversHtml: html });
+    const consensus = await fetchConsensus({ sport: config.id, coversHtml: html || undefined });
     await writeFile(consensusFile, `${JSON.stringify(consensus, null, 2)}\n`);
     console.log(`Wrote ${consensus.counts.consensus} ${config.label} consensus groups to ${consensusFile}`);
 
@@ -82,38 +93,6 @@ async function readTrackingHistory() {
   }
 }
 
-async function fetchCoversHtmlWithExpandedPages(sourceUrl, sport) {
-  const html = await fetchHtml(sourceUrl);
-  const parsed = parseCoversPicks(html, { sport, sourceUrl });
-  const expandedPages = await Promise.all(parsed.games
-    .filter((game) => game.matchupUrl)
-    .map(async (game) => {
-      const url = new URL(game.matchupUrl, sourceUrl).href;
-      try {
-        const pageHtml = await fetchHtml(url);
-        return wrapExpandedPage(game, pageHtml);
-      } catch (error) {
-        console.warn(`[covers/${sport}] Expanded picks fetch failed for ${url}: ${error.message}`);
-        return "";
-      }
-    }));
-
-  return [html, ...expandedPages.filter(Boolean)].join("\n");
-}
-
-function wrapExpandedPage(game, html) {
-  const metadata = encodeURIComponent(JSON.stringify({
-    away: game.away,
-    home: game.home,
-    matchup: game.matchup,
-    startsAt: game.startsAt,
-    expertPicks: game.expertPicks,
-    computerPicks: game.computerPicks,
-    matchupUrl: game.matchupUrl
-  }));
-  return `<!-- COVERS_EXPANDED_START ${metadata} -->\n${html}\n<!-- COVERS_EXPANDED_END -->`;
-}
-
 async function writeSportHtml(config) {
   const rootHtml = await readFile(join(publicDir, "index.html"), "utf8");
 
@@ -125,6 +104,23 @@ async function writeSportHtml(config) {
   const outFile = join(sportDir, "index.html");
   await writeFile(outFile, patched);
   console.log(`Wrote ${outFile}`);
+}
+
+function emptyPicks(config, sourceUrl) {
+  const now = new Date().toISOString();
+  return {
+    title: `${config.label} Picks`,
+    intro: "",
+    sourceUrl,
+    generatedAt: now,
+    games: [],
+    picks: [],
+    bestPicks: [],
+    counts: { games: 0, picks: 0, expertPicks: 0, parsedPicks: 0, computerPicks: 0 },
+    sport: config.id,
+    sportLabel: config.label,
+    fetchedAt: now
+  };
 }
 
 function emptyConsensus(config) {

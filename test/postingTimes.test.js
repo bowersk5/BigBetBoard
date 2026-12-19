@@ -48,3 +48,18 @@ test("averages posting times across midnight", () => {
   const report = buildPostingTimeReport(updated, { generatedAt: "2026-01-03T05:05:00.000Z" });
   assert.equal(report.sources[0].averagePostingTimeET, "12:00 AM");
 });
+
+test("tracks rematches on different game dates as distinct observations", () => {
+  const weekOne = trackPostingTimes({ observations: {} }, {
+    sport: "nfl",
+    observedAt: "2026-10-04T14:00:00.000Z",
+    picks: [{ sourceId: "action", source: "Action Network", matchup: "BUF @ KC", startsAt: "2026-10-04T20:25:00Z", market: "Moneyline", selection: "BUF Moneyline", expert: "A" }]
+  });
+  const weekTwo = trackPostingTimes(weekOne, {
+    sport: "nfl",
+    observedAt: "2026-10-18T14:00:00.000Z",
+    picks: [{ sourceId: "action", source: "Action Network", matchup: "BUF @ KC", startsAt: "2026-10-18T20:25:00Z", market: "Moneyline", selection: "BUF Moneyline", expert: "A" }]
+  });
+
+  assert.equal(Object.keys(weekTwo.observations).length, 2);
+});

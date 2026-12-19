@@ -735,6 +735,7 @@ body.parlay-open {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px dashed var(--border);
+  white-space: pre-line;
 }
 
 /* Buttons at the bottom of a card. */

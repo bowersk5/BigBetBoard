@@ -1,3 +1,5 @@
+import { startTimeMillis } from "../public/timeUtils.js";
+
 const REPORT_VERSION = 1;
 const DEFAULT_RETENTION_DAYS = 120;
 
@@ -18,22 +20,29 @@ export function trackPostingTimes(history, { sport, picks = [], observedAt = new
     if (!pick.sourceId) continue;
     const id = observationId(sport, pick.sourceId, pick);
     const previous = observations[id];
+    if (previous) {
+      observations[id] = {
+        ...previous,
+        lastSeenAt: now,
+        seenCount: (previous.seenCount || 1) + 1,
+        startsAt: pick.startsAt || previous.startsAt || ""
+      };
+      continue;
+    }
     const sourcePublishedAt = relativePublishedAt(pick.made, observedAt);
-    observations[id] = previous
-      ? { ...previous, lastSeenAt: now, seenCount: (previous.seenCount || 1) + 1, startsAt: pick.startsAt || previous.startsAt || "" }
-      : {
-          sport,
-          sourceId: pick.sourceId,
-          source: pick.source,
-          matchup: pick.matchup || "",
-          selection: pick.selection || "",
-          expert: pick.expert || "",
-          startsAt: pick.startsAt || "",
-          firstSeenAt: now,
-          lastSeenAt: now,
-          seenCount: 1,
-          ...(sourcePublishedAt ? { sourcePublishedAt } : {})
-        };
+    observations[id] = {
+      sport,
+      sourceId: pick.sourceId,
+      source: pick.source,
+      matchup: pick.matchup || "",
+      selection: pick.selection || "",
+      expert: pick.expert || "",
+      startsAt: pick.startsAt || "",
+      firstSeenAt: now,
+      lastSeenAt: now,
+      seenCount: 1,
+      ...(sourcePublishedAt ? { sourcePublishedAt } : {})
+    };
   }
 
   const cutoff = new Date(observedAt).getTime() - DEFAULT_RETENTION_DAYS * 86_400_000;
@@ -83,7 +92,9 @@ export function buildPostingTimeReport(history, { generatedAt = new Date(), time
 }
 
 function observationId(sport, sourceId, pick) {
-  return [sport, sourceId, pick.matchup || "", pick.market || "", pick.selection || "", pick.expert || ""].join("|").toLowerCase();
+  const startMillis = startTimeMillis(pick.startsAt);
+  const gameDate = Number.isFinite(startMillis) ? new Date(startMillis).toISOString().slice(0, 10) : "";
+  return [sport, sourceId, pick.matchup || "", gameDate, pick.market || "", pick.selection || "", pick.expert || ""].join("|").toLowerCase();
 }
 
 function relativePublishedAt(value, observedAt) {

@@ -109,6 +109,10 @@ async function loadConsensus(refresh = false) {
 
     els.consensusIntro.textContent = consensusSummary(consensusData);
   } catch (error) {
+    state.consensus = [];
+    els.pickCount.textContent = "0";
+    els.marketFilters?.replaceChildren();
+    if (els.suggestedParlays) els.suggestedParlays.innerHTML = "";
     els.consensusList.innerHTML = `<div class="empty">Could not compare picks — ${escapeHtml(error.message)}</div>`;
   } finally {
     setLoading(false);
@@ -186,7 +190,7 @@ function renderConsensus() {
   games.forEach((game, i) => {
     const node = els.consensusTemplate.content.cloneNode(true);
     const card = node.querySelector(".consensus-card");
-    card.style.animationDelay = `${i * 40}ms`;
+    card.style.animationDelay = `${Math.min(i * 40, 480)}ms`;
     card.setAttribute("data-market", state.activeMarket === ALL_MARKETS ? ALL_MARKETS : (game.picks[0].market || "Other"));
     card.classList.toggle("has-multiple-picks", game.picks.length > 1);
 
@@ -257,11 +261,15 @@ function createPickRow(pick) {
       <button class="expand-analysis text-btn" hidden>Read analysis ↓</button>
     </div>`;
 
-  const fullAnalysis = pick.examples?.find((example) => example.analysis)?.analysis || "";
+  const analyses = [...new Set(
+    (pick.examples || [])
+      .map((example) => (example.analysis ? `${example.source ? `${example.source}: ` : ""}${example.analysis}` : ""))
+      .filter(Boolean)
+  )];
   const expandBtn = row.querySelector(".expand-analysis");
   const fullBlock = row.querySelector(".full-analysis");
-  if (fullAnalysis) {
-    fullBlock.textContent = fullAnalysis;
+  if (analyses.length) {
+    fullBlock.textContent = analyses.join("\n\n");
     expandBtn.hidden = false;
     expandBtn.addEventListener("click", () => {
       const open = fullBlock.hidden === false;
@@ -352,7 +360,7 @@ function renderSuggestedParlays() {
 // Shared helper functions.
 
 function consensusUrl(refresh = false) {
-  const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+  const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const params = new URLSearchParams({ sport: state.sport });
   if (refresh) params.set("refresh", "1");
   if (isLocal) return `/api/consensus?${params}`;

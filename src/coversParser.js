@@ -1,4 +1,4 @@
-import { decodeEntities } from "./utils.js";
+import { decodeEntities, fetchHtml } from "./utils.js";
 
 const gameLinePattern = /^([A-Z]{2,4})\s+@\s+([A-Z]{2,4})\s+(.+)$/;
 const marketNames = new Set([
@@ -53,6 +53,38 @@ const marketNames = new Set([
 
 export function parseCoversMlbPicks(html, sourceUrl = "https://www.covers.com/picks/mlb") {
   return parseCoversPicks(html, { sport: "mlb", sourceUrl });
+}
+
+export async function fetchCoversHtmlWithExpandedPages(sourceUrl, sport, { onExpandedError } = {}) {
+  const html = await fetchHtml(sourceUrl);
+  const parsed = parseCoversPicks(html, { sport, sourceUrl });
+  const expandedPages = await Promise.all(parsed.games
+    .filter((game) => game.matchupUrl)
+    .map(async (game) => {
+      const url = new URL(game.matchupUrl, sourceUrl).href;
+      try {
+        const pageHtml = await fetchHtml(url);
+        return wrapExpandedPage(game, pageHtml);
+      } catch (error) {
+        if (onExpandedError) onExpandedError(url, error);
+        return "";
+      }
+    }));
+
+  return [html, ...expandedPages.filter(Boolean)].join("\n");
+}
+
+function wrapExpandedPage(game, html) {
+  const metadata = encodeURIComponent(JSON.stringify({
+    away: game.away,
+    home: game.home,
+    matchup: game.matchup,
+    startsAt: game.startsAt,
+    expertPicks: game.expertPicks,
+    computerPicks: game.computerPicks,
+    matchupUrl: game.matchupUrl
+  }));
+  return `<!-- COVERS_EXPANDED_START ${metadata} -->\n${html}\n<!-- COVERS_EXPANDED_END -->`;
 }
 
 export function parseCoversPicks(html, { sport = "mlb", sourceUrl = `https://www.covers.com/picks/${sport}` } = {}) {
@@ -191,7 +223,8 @@ function easternDateKey(date) {
 }
 
 function parseCardMarkup(html, sport) {
-  const cards = html.match(/<div id="\d+" class="picks-card[\s\S]*?(?=<div id="\d+" class="picks-card|<h2|$)/g) || [];
+  const leagueHtml = html.replace(/<!-- COVERS_EXPANDED_START [^ ]+ -->[\s\S]*?<!-- COVERS_EXPANDED_END -->/g, "");
+  const cards = leagueHtml.match(/<(?:div|article) id="\d+" class="picks-card[\s\S]*?(?=<(?:div|article) id="\d+" class="picks-card|<h2|$)/g) || [];
 
   return cards.map((card) => parseGameCard(card, sport)).filter(Boolean);
 }
@@ -261,7 +294,11 @@ function mergeExpandedGames(cardGames, expandedGames) {
   if (!expandedGames.length) return cardGames;
 
   return cardGames.map((game) => {
-    const expanded = expandedGames.find((candidate) => candidate.matchup === game.matchup);
+    const expanded = expandedGames.find((candidate) => game.matchupUrl && candidate.matchupUrl === game.matchupUrl)
+      || expandedGames.find((candidate) => candidate.matchup === game.matchup && game.startsAt && candidate.startsAt === game.startsAt)
+      || (cardGames.filter((candidate) => candidate.matchup === game.matchup).length === 1
+        ? expandedGames.find((candidate) => candidate.matchup === game.matchup)
+        : undefined);
     if (!expanded || expanded.picks.length <= game.picks.length) return game;
     return {
       ...game,
@@ -298,7 +335,7 @@ function parsePickCard(block, game) {
   const projectionLine = lines.find((line) => line.startsWith("Projection "));
   const teams = new Set([game.away, game.home]);
   const firstOddsIndex = bestOddsIndex >= 0 ? bestOddsIndex : lines.findIndex((line) => line.startsWith("Pick made:"));
-  const selectionLines = lines.slice(0, firstOddsIndex).filter((line) => {
+  const selectionLines = (firstOddsIndex >= 0 ? lines.slice(0, firstOddsIndex) : lines).filter((line) => {
     return line !== market && !teams.has(line) && line !== "Bet now" && !line.startsWith("Projection ");
   });
   const odds = bestOddsIndex >= 0 ? lines[bestOddsIndex + 1] || "" : "";

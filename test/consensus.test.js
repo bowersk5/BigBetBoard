@@ -395,6 +395,152 @@ test("returns no picks when The Lines page has no matching article links", () =>
   assert.deepEqual(thelines.parser(html, inactiveMlbConfig), []);
 });
 
+test("merges NHL picks whose start times differ by a few minutes while keeping doubleheaders separate", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-06T12:00:00Z") });
+
+  const action = normalizePick({
+    matchup: "SJ @ PIT",
+    startsAt: "2026-12-06T20:00:00Z",
+    market: "Total",
+    selection: "Over 6.5",
+    sport: "nhl"
+  });
+  const wagertalk = normalizePick({
+    matchup: "SJ @ PIT",
+    startsAt: "December 6, 2026 3:07 PM EST",
+    market: "Total",
+    selection: "Over 6.5",
+    sport: "nhl"
+  });
+
+  const consensus = buildConsensus([
+    { ...action, sourceId: "action", source: "Action Network", expert: "Analyst" },
+    { ...wagertalk, sourceId: "wagertalk", source: "WagerTalk", expert: "Capper" }
+  ], { totalSources: 2 });
+
+  assert.equal(consensus.length, 1);
+  assert.equal(consensus[0].sourceCount, 2);
+  assert.equal(consensus[0].agreement, "2/2");
+});
+
+test("classifies bare point spreads into Spread and respects word boundaries", () => {
+  const spread = normalizePick({
+    matchup: "SF @ NYG",
+    market: "",
+    selection: "New York Giants +6.5",
+    sport: "nfl"
+  });
+  const coverText = normalizePick({
+    matchup: "SF @ NYG",
+    market: "",
+    selection: "NYG cover -3.5",
+    sport: "nfl"
+  });
+  const knicksMl = normalizePick({
+    matchup: "NYK @ BOS",
+    market: "Moneyline",
+    selection: "Knicks -125",
+    sport: "nba"
+  });
+
+  assert.equal(spread?.market, "Spread");
+  assert.equal(spread?.selection, "NYG +6.5");
+  assert.equal(coverText?.market, "Spread");
+  assert.equal(knicksMl?.market, "Moneyline");
+});
+
+test("classifies Action Network abbreviated player props into Player Props", () => {
+  const nflRush = normalizePick({ matchup: "KC @ LAR", market: "", selection: "P.Mahomes o9.5 Rush Yds", sport: "nfl" });
+  const nflRecs = normalizePick({ matchup: "WAS @ TEN", market: "", selection: "G.Helm o2.5 Recs", sport: "nfl" });
+  const nflTd = normalizePick({ matchup: "KC @ LAR", market: "", selection: "C.Parkinson Anytime TD Scorer Yes", sport: "nfl" });
+  const nbaPts = normalizePick({ matchup: "MIL @ UTA", market: "", selection: "A.Bailey o14.5 Pts", sport: "nba" });
+  const nbaPra = normalizePick({ matchup: "PHX @ HOU", market: "", selection: "M.Bridges o23.5 Pts+Rebs+Ast", sport: "nba" });
+  const nhlSog = normalizePick({ matchup: "SJ @ PIT", market: "", selection: "R.Rakell o2.5 SOG", sport: "nhl" });
+
+  assert.equal(nflRush?.market, "Player Props");
+  assert.equal(nflRecs?.market, "Player Props");
+  assert.equal(nflTd?.market, "Player Props");
+  assert.equal(nbaPts?.market, "Player Props");
+  assert.equal(nbaPra?.market, "Player Props");
+  assert.equal(nhlSog?.market, "Player Props");
+});
+
+test("resolves NHL Kings to LAK instead of SAC", () => {
+  const pick = normalizePick({
+    matchup: "LAK @ CBJ",
+    market: "Moneyline",
+    selection: "Kings -105",
+    sport: "nhl"
+  });
+  assert.equal(pick?.selection, "LAK Moneyline");
+});
+
+test("parses Boyd's Bets bbb-row card markup with Unicode fractions and ISO start times", () => {
+  const html = `
+    <article class="bbb-card bbb-row" data-league="NFL" data-at="2026-12-19T20:20:00-05:00">
+      <div class="bbb-who"><a href="/andrew-gold/">Andrew Gold</a></div>
+      <div class="bbb-what">
+        <p class="bbb-kick bbb-muted">NFL · 7:20 PM CT · Bears at Bills</p>
+        <p class="bbb-pick">Under 57½ <span>-115</span></p>
+      </div>
+      <details class="bbb-why"><div class="bbb-writeup"><p>1% play on Under 57½.</p></div></details>
+    </article>
+    <article class="bbb-card bbb-row" data-league="NHL" data-at="2026-12-19T19:07:00-05:00">
+      <div class="bbb-who"><a href="/ray-monohan/">Ray Monohan</a></div>
+      <div class="bbb-what">
+        <p class="bbb-kick bbb-muted">NHL · 6:07 PM CT · Kings at Blue Jackets</p>
+        <p class="bbb-pick">Blue Jackets <span>-105</span></p>
+      </div>
+    </article>
+  `;
+  const nflPicks = sports.nfl.sources.find((s) => s.id === "boydsbets").parser(html, sports.nfl);
+  assert.equal(nflPicks.length, 1);
+  assert.equal(nflPicks[0].matchup, "CHI @ BUF");
+  assert.equal(nflPicks[0].market, "Total");
+  assert.equal(nflPicks[0].selection, "Under 57.5");
+  assert.equal(nflPicks[0].odds, "-115");
+  assert.equal(nflPicks[0].startsAt, "2026-12-19T20:20:00-05:00");
+  assert.equal(nflPicks[0].expert, "Andrew Gold");
+
+  const nhlPicks = sports.nhl.sources.find((s) => s.id === "boydsbets").parser(html, sports.nhl);
+  assert.equal(nhlPicks.length, 1);
+  assert.equal(nhlPicks[0].matchup, "LAK @ CBJ");
+  assert.equal(nhlPicks[0].market, "Moneyline");
+  assert.equal(nhlPicks[0].selection, "CBJ Moneyline");
+});
+
+test("uses updated /<sport>/picks/ URLs and parses unquoted The Lines links with sport context", () => {
+  assert.equal(sports.nfl.sources.find((s) => s.id === "thelines")?.url, "https://www.thelines.com/nfl/picks/");
+  assert.equal(sports.nba.sources.find((s) => s.id === "thelines")?.url, "https://www.thelines.com/nba/picks/");
+  assert.equal(sports.nhl.sources.find((s) => s.id === "thelines")?.url, "https://www.thelines.com/nhl/picks/");
+
+  const html = `
+    <main>
+      <h3><a href=/nhl/picks/canes-vs-knights-pick/>CAR vs VGK Picks and Predictions: Pavel Dorofeyev Anytime Goal</a></h3>
+    </main>
+  `;
+  const picks = sports.nhl.sources.find((s) => s.id === "thelines").parser(html, sports.nhl);
+  assert.equal(picks.length, 1);
+  assert.equal(picks[0].matchup, "CAR @ VGK");
+  assert.equal(picks[0].market, "Player Props");
+});
+
+test("matches Pickswise streamed rows with full team names from JSON-LD SportsEvent", () => {
+  const flight = `42:["$","tbody",null,{"children":[${pickswiseFlightRow("418", "NYG vs DAL", "Spread - New York Giants +6.5", "-110")}]}]`;
+  const ldJson = JSON.stringify({
+    "@type": "SportsEvent",
+    startDate: "2026-12-20T18:00:00Z",
+    awayTeam: { name: "New York Giants" },
+    homeTeam: { name: "Dallas Cowboys" }
+  });
+  const html = `<script type="application/ld+json">${ldJson}</script><script>self.__next_f.push([1,${JSON.stringify(flight)}])</script>`;
+  const picks = sports.nfl.sources.find((s) => s.id === "pickswise").parser(html, sports.nfl);
+
+  assert.equal(picks.length, 1);
+  assert.equal(picks[0].matchup, "NYG @ DAL");
+  assert.equal(picks[0].startsAt, "2026-12-20T18:00:00Z");
+});
+
 function pickswiseFlightRow(id, matchup, selection, odds) {
   return [
     `["$","tr","${id}",{"className":"border-t border-border odd:bg-white even:bg-gray-light-bg","children":[`,

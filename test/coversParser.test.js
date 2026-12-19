@@ -118,3 +118,75 @@ test("recognizes NFL player-prop market headings in Covers fallback markup", () 
   assert.equal(result.picks[0].market, "Passing Yards");
   assert.equal(result.picks[0].selection, "Josh Allen Over 249.5");
 });
+
+test("parses Covers <article class=\"picks-card\"> markup", () => {
+  const html = `
+    <article id="379916" class="picks-card mb-3">
+      <div class="picks-card-header">
+        <img src="/images/nfl/sea.svg" />
+        <img src="/images/nfl/phi.svg" />
+        <span>Sat, Dec 19 • 5:00 PM ET</span>
+      </div>
+      <div class="pick-cards-counter-badge">1 Expert Pick</div>
+      <a href="/sport/football/nfl/matchup/379916/picks">More</a>
+      <div id="7b9ad9c1-3c04-4756-bf41-ff08b3d12b19" data-pick data-pick-types="Moneyline" class="pick-cards-expert-component">
+        <div>PHI Moneyline</div>
+        <div>Best Odds</div><div>-135</div>
+        <div>Pick made: 2 hours ago</div>
+        <div class="profile-card"><a href="/author/jane">Jane Analyst</a> Betting Analyst</div>
+        <div class="compare-odds-analysis"><p>Eagles at home.</p></div>
+      </div>
+    </article>
+  `;
+
+  const result = parseCoversPicks(html, { sport: "nfl" });
+  assert.equal(result.counts.games, 1);
+  assert.equal(result.counts.parsedPicks, 1);
+  assert.equal(result.games[0].matchup, "SEA @ PHI");
+  assert.equal(result.games[0].matchupUrl, "/sport/football/nfl/matchup/379916/picks");
+  assert.equal(result.picks[0].selection, "PHI Moneyline");
+  assert.equal(result.picks[0].analyst, "Jane Analyst");
+  assert.equal(result.picks[0].odds, "-135");
+});
+
+test("keeps expanded doubleheader matchup pages attached to the matching game URL", () => {
+  const makeCard = (id, time, pickText) => `
+    <article id="${id}" class="picks-card mb-3">
+      <div class="picks-card-header"><span>BOS</span><span>NYY</span><span>${time}</span></div>
+      <a href="/sport/baseball/mlb/matchup/${id}/picks">More</a>
+      <div id="aaaaaaaa-0000-0000-0000-00000000000${id === "1" ? "1" : "2"}" data-pick data-pick-types="Moneyline" class="pick-cards-expert-component">
+        <div>${pickText}</div>
+        <div>Best Odds</div><div>-110</div>
+        <div>Pick made: 1 hour ago</div>
+        <div class="profile-card"><a href="/author/a">Analyst A</a> Betting Analyst</div>
+      </div>
+    </article>`;
+  const wrap = (id, time, pickHtml) => {
+    const meta = encodeURIComponent(JSON.stringify({
+      away: "BOS",
+      home: "NYY",
+      matchup: "BOS @ NYY",
+      startsAt: time,
+      matchupUrl: `/sport/baseball/mlb/matchup/${id}/picks`
+    }));
+    return `<!-- COVERS_EXPANDED_START ${meta} -->${pickHtml}<!-- COVERS_EXPANDED_END -->`;
+  };
+  const pickBlock = (uid, sel) => `
+    <div id="${uid}" data-pick data-pick-types="Moneyline" class="pick-cards-expert-component">
+      <div>${sel}</div><div>Best Odds</div><div>-110</div>
+      <div>Pick made: 1 hour ago</div>
+      <div class="profile-card"><a href="/author/a">Analyst A</a> Betting Analyst</div>
+    </div>`;
+
+  const html = [
+    makeCard("1", "Sat, Aug 29 • 1:05 PM ET", "BOS Moneyline"),
+    makeCard("2", "Sat, Aug 29 • 7:15 PM ET", "NYY Moneyline"),
+    wrap("1", "Sat, Aug 29 • 1:05 PM ET", pickBlock("bbbbbbbb-0000-0000-0000-000000000001", "BOS Game 1") + pickBlock("bbbbbbbb-0000-0000-0000-000000000002", "BOS Game 1 Extra")),
+    wrap("2", "Sat, Aug 29 • 7:15 PM ET", pickBlock("cccccccc-0000-0000-0000-000000000001", "NYY Game 2") + pickBlock("cccccccc-0000-0000-0000-000000000002", "NYY Game 2 Extra"))
+  ].join("\n");
+
+  const result = parseCoversPicks(html, { sport: "mlb" });
+  assert.equal(result.games.length, 2);
+  assert.equal(result.games[0].picks[0].selection, "BOS Game 1");
+  assert.equal(result.games[1].picks[0].selection, "NYY Game 2");
+});

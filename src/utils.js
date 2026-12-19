@@ -16,8 +16,14 @@ const NAMED_ENTITIES = {
 export function decodeEntities(value) {
   return `${value}`
     .replace(/&([a-z]+);/gi, (_, entity) => NAMED_ENTITIES[entity.toLowerCase()] ?? `&${entity};`)
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)));
+    .replace(/&#x([0-9a-f]+);/gi, (match, hex) => codePointFromNumber(parseInt(hex, 16), match))
+    .replace(/&#(\d+);/g, (match, dec) => codePointFromNumber(Number(dec), match));
+}
+
+function codePointFromNumber(code, fallback) {
+  return Number.isInteger(code) && code >= 0 && code <= 0x10ffff
+    ? String.fromCodePoint(code)
+    : fallback;
 }
 
 /**

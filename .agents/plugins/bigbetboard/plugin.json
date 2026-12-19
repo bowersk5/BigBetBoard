@@ -1,0 +1,6 @@
+{
+  "name": "bigbetboard",
+  "displayName": "BigBetBoard Agents",
+  "version": "1.0.0",
+  "description": "Project-specific subagents for maintaining BigBetBoard scrapers, auditing consensus normalization, reviewing the static frontend, and verifying tests/lint/docs."
+}

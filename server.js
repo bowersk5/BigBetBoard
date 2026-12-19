@@ -1,14 +1,13 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCoversPicks } from "./src/coversParser.js";
+import { fetchCoversHtmlWithExpandedPages, parseCoversPicks } from "./src/coversParser.js";
 import { fetchConsensus, sportConfig, sports } from "./src/consensus.js";
-import { fetchHtml } from "./src/utils.js";
 import { patchSportPageHtml } from "./src/sportPageHtml.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
-const publicDir = join(__dirname, "public");
+const publicDir = resolve(__dirname, "public");
 const DEFAULT_PORT = 3000;
 const PORT_RETRY_LIMIT = 10;
 const preferredPort = Number(process.env.PORT || DEFAULT_PORT);
@@ -43,7 +42,8 @@ function cacheForSport(sport) {
   const config = sportConfig(sport);
   if (!cache.has(config.id)) {
     cache.set(config.id, {
-      dateKey: null,
+      picksDateKey: null,
+      consensusDateKey: null,
       fetchedAt: null,
       payload: null,
       consensus: null
@@ -57,13 +57,13 @@ async function fetchDailyPicks(sport, force = false) {
   const key = todayKey();
   const coversSource = config.sources.find((source) => source.id === "covers");
 
-  if (!force && entry.dateKey === key && entry.payload) {
+  if (!force && entry.picksDateKey === key && entry.payload) {
     return entry.payload;
   }
 
   const html = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id);
   const parsed = parseCoversPicks(html, { sport: config.id, sourceUrl: coversSource.url });
-  entry.dateKey = key;
+  entry.picksDateKey = key;
   entry.fetchedAt = new Date().toISOString();
   entry.payload = {
     ...parsed,
@@ -82,46 +82,15 @@ async function fetchDailyConsensus(sport, force = false) {
   const key = todayKey();
   const coversSource = config.sources.find((source) => source.id === "covers");
 
-  if (!force && entry.dateKey === key && entry.consensus) {
+  if (!force && entry.consensusDateKey === key && entry.consensus) {
     return entry.consensus;
   }
 
   const coversHtml = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id);
   const payload = await fetchConsensus({ sport: config.id, coversHtml });
-  entry.dateKey = key;
+  entry.consensusDateKey = key;
   entry.consensus = payload;
   return payload;
-}
-
-async function fetchCoversHtmlWithExpandedPages(sourceUrl, sport) {
-  const html = await fetchHtml(sourceUrl);
-  const parsed = parseCoversPicks(html, { sport, sourceUrl });
-  const expandedPages = await Promise.all(parsed.games
-    .filter((game) => game.matchupUrl)
-    .map(async (game) => {
-      const url = new URL(game.matchupUrl, sourceUrl).href;
-      try {
-        const pageHtml = await fetchHtml(url);
-        return wrapExpandedPage(game, pageHtml);
-      } catch {
-        return "";
-      }
-    }));
-
-  return [html, ...expandedPages.filter(Boolean)].join("\n");
-}
-
-function wrapExpandedPage(game, html) {
-  const metadata = encodeURIComponent(JSON.stringify({
-    away: game.away,
-    home: game.home,
-    matchup: game.matchup,
-    startsAt: game.startsAt,
-    expertPicks: game.expertPicks,
-    computerPicks: game.computerPicks,
-    matchupUrl: game.matchupUrl
-  }));
-  return `<!-- COVERS_EXPANDED_START ${metadata} -->\n${html}\n<!-- COVERS_EXPANDED_END -->`;
 }
 
 /**
@@ -171,9 +140,9 @@ async function serveStatic(pathname, res) {
   // check below is the actual guarantee — it catches anything that gets this
   // far and still resolves outside public/, regardless of how it got there.
   const safePath = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
-  const filePath = join(publicDir, safePath);
+  const filePath = resolve(publicDir, safePath.replace(/^[/\\]+/, ""));
 
-  if (!filePath.startsWith(publicDir)) {
+  if (filePath !== publicDir && !filePath.startsWith(publicDir + sep)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
@@ -193,7 +162,14 @@ async function serveStatic(pathname, res) {
 }
 
 const handleRequest = async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
+  let url;
+  try {
+    url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  } catch {
+    res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+    res.end("Bad request");
+    return;
+  }
   const sport = sportConfig(url.searchParams.get("sport") || url.pathname.replace(/^\/|\/$/g, "")).id;
 
   if (url.pathname === "/api/picks") {
@@ -261,7 +237,7 @@ function listen(port) {
   });
 
   server.listen(port, () => {
-    console.log(`Daily Expert Picks is running at http://localhost:${port}`);
+    console.log(`BigBetBoard is running at http://localhost:${port}`);
   });
 }
 

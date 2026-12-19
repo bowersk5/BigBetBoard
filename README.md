@@ -28,7 +28,7 @@ Source configuration and parsers live in `src/consensus.js`.
 - [Covers](https://www.covers.com/picks/nfl)
 - [Pickswise](https://www.pickswise.com/nfl/picks/)
 - [Action Network](https://www.actionnetwork.com/nfl/picks/)
-- [The Lines](https://www.thelines.com/picks/nfl/)
+- [The Lines](https://www.thelines.com/nfl/picks/)
 - [BettingPros](https://www.bettingpros.com/)
 - [WagerTalk](https://www.wagertalk.com/free-sports-picks/nfl)
 - [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
@@ -38,7 +38,7 @@ Source configuration and parsers live in `src/consensus.js`.
 - [Covers](https://www.covers.com/picks/nba)
 - [Pickswise](https://www.pickswise.com/nba/picks/)
 - [Action Network](https://www.actionnetwork.com/nba/picks/)
-- [The Lines](https://www.thelines.com/picks/nba/)
+- [The Lines](https://www.thelines.com/nba/picks/)
 - [WagerTalk](https://www.wagertalk.com/free-sports-picks/nba)
 - [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
 
@@ -47,7 +47,7 @@ Source configuration and parsers live in `src/consensus.js`.
 - [Covers](https://www.covers.com/picks/nhl)
 - [Pickswise](https://www.pickswise.com/nhl/picks/)
 - [Action Network](https://www.actionnetwork.com/nhl/picks/)
-- [The Lines](https://www.thelines.com/picks/nhl/)
+- [The Lines](https://www.thelines.com/nhl/picks/)
 - [WagerTalk](https://www.wagertalk.com/free-sports-picks/nhl)
 - [Boyd's Bets](https://www.boydsbets.com/free-sports-picks/)
 
@@ -235,7 +235,10 @@ Generated data and sport subpages are ignored by Git because CI rebuilds them fo
 ├── test/
 │   ├── consensus.test.js
 │   ├── coversParser.test.js
-│   └── postingTimes.test.js
+│   ├── nba.test.js
+│   ├── postingTimes.test.js
+│   ├── sportPageHtml.test.js
+│   └── utils.test.js
 ├── package.json
 └── server.js
 ```
