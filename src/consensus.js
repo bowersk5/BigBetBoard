@@ -172,7 +172,7 @@ export async function fetchConsensus({ sport = defaultSport, coversHtml } = {}) 
   const config = sportConfig(sport);
   const settled = await Promise.allSettled(
     config.sources.map((source) =>
-      source.id === "covers" && coversHtml
+      source.id === "covers" && coversHtml !== undefined
         ? fetchSourceFromHtml(source, coversHtml, config)
         : fetchSource(source, config)
     )
@@ -321,7 +321,8 @@ export function sportConfig(sport = defaultSport) {
 }
 
 function isRecent(made = "") {
-  if (/\d+\s+minutes?\s+ago/i.test(made)) return true;
+  const minuteMatch = made.match(/^(\d+)\s+minutes?\s+ago/i);
+  if (minuteMatch) return Number(minuteMatch[1]) <= 240;
   const hourMatch = made.match(/^(\d+)\s+hours?\s+ago/i);
   if (hourMatch && Number(hourMatch[1]) <= 4) return true;
   return false;

@@ -299,10 +299,10 @@ function mergeExpandedGames(cardGames, expandedGames) {
       || (cardGames.filter((candidate) => candidate.matchup === game.matchup).length === 1
         ? expandedGames.find((candidate) => candidate.matchup === game.matchup)
         : undefined);
-    if (!expanded || expanded.picks.length <= game.picks.length) return game;
+    if (!expanded) return game;
     return {
       ...game,
-      picks: dedupePicks(expanded.picks)
+      picks: dedupePicks([...expanded.picks, ...game.picks])
     };
   });
 }

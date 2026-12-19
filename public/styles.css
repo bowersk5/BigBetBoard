@@ -452,6 +452,8 @@ body.parlay-open {
 .btn-primary:disabled { opacity: 0.4; cursor: wait; }
 
 /* Warning shown when generated data is old. */
+[hidden] { display: none !important; }
+
 .stale-banner {
   display: flex;
   align-items: center;
@@ -1474,7 +1476,7 @@ body {
 
 .btn-primary {
   color: #ffffff;
-  background: var(--text-muted);
+  background: #276b60;
   box-shadow: none;
 }
 

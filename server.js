@@ -86,9 +86,14 @@ async function fetchDailyConsensus(sport, force = false) {
     return entry.consensus;
   }
 
-  const coversHtml = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id);
+  let coversHtml = "";
+  try {
+    coversHtml = await fetchCoversHtmlWithExpandedPages(coversSource.url, config.id);
+  } catch (error) {
+    console.warn(`[covers/${config.id}] Fetch failed: ${error.message}`);
+  }
   const payload = await fetchConsensus({ sport: config.id, coversHtml });
-  entry.consensusDateKey = key;
+  entry.consensusDateKey = coversHtml ? key : null;
   entry.consensus = payload;
   return payload;
 }

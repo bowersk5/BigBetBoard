@@ -15,7 +15,7 @@ The production site is generated into `public/` and deployed through GitHub Page
 - Light and dark themes saved in local storage.
 - A stale-data warning after generated data is more than 10 hours old.
 
-The **All** view opens automatically and shows every upcoming pick grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. If sources report start times within two hours of each other for the same matchup, their picks appear in the same card; games farther apart remain separate for doubleheaders. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
+The **All** view opens automatically and shows every upcoming pick with a known start time grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. If sources report start times within two hours of each other for the same matchup, their picks appear in the same card; games farther apart remain separate for doubleheaders. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
 
 Suggested parlays show a two-pick and three-pick option when enough games are available. They select one pick per game, favoring source agreement first, followed by consensus confidence and expert-pick count.
 

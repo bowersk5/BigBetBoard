@@ -89,11 +89,11 @@ async function loadConsensus(refresh = false) {
   setLoading(true);
   try {
     const consensusResponse = await fetch(consensusUrl(refresh));
-    const consensusData = await consensusResponse.json();
-
     if (!consensusResponse.ok) {
-      throw new Error(consensusData.detail || consensusData.error || "Unable to compare picks.");
+      const errorData = await consensusResponse.json().catch(() => ({}));
+      throw new Error(errorData.detail || errorData.error || `Unable to compare picks (HTTP ${consensusResponse.status}).`);
     }
+    const consensusData = await consensusResponse.json();
 
     state.consensus = consensusData.consensus || [];
     state.sport = consensusData.sport || state.sport;
@@ -217,7 +217,7 @@ function groupPicksByGame(picks) {
   picks.forEach((pick) => {
     const matchup = pick.matchup || "Matchup unavailable";
     const matchupKey = matchup.trim().toLowerCase().replace(/\s+/g, " ");
-    const timestamp = startTimeMillis(pick.startsAt);
+    const timestamp = parseStartTimeMillis(pick.startsAt);
     const candidates = gamesByMatchup.get(matchupKey) || [];
     let game = Number.isFinite(timestamp)
       ? candidates.find((candidate) => Number.isFinite(candidate.timestamp) && Math.abs(candidate.timestamp - timestamp) <= toleranceMs)
@@ -234,7 +234,10 @@ function groupPicksByGame(picks) {
     }
 
     game.picks.push(pick);
-    if (!game.startsAt && pick.startsAt) game.startsAt = pick.startsAt;
+    if (!Number.isFinite(game.timestamp) && Number.isFinite(timestamp)) {
+      game.startsAt = pick.startsAt;
+      game.timestamp = timestamp;
+    }
   });
 
   return [...gamesByMatchup.values()].flat();
@@ -296,7 +299,7 @@ function visibleConsensusPicks() {
 }
 
 function isUnstartedPick(pick, now = Date.now()) {
-  return startTimeMillis(pick.startsAt) > now;
+  return parseStartTimeMillis(pick.startsAt) > now;
 }
 
 function scheduleNextExpiry() {
