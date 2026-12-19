@@ -120,6 +120,8 @@ Add `refresh=1` to an API URL to bypass the local server's daily in-memory cache
 /api/consensus?sport=nfl&refresh=1
 ```
 
+The page's Refresh button uses the same behavior: on `localhost`/`127.0.0.1` it asks the live API to bypass its cache, while the deployed static site adds a timestamp to its JSON URL to avoid a stale browser/CDN response. Refreshing the static site does not rescrape sources; new pick data is published by `npm run build:pages` or the scheduled Pages workflow.
+
 ## npm Scripts
 
 | Command | Purpose |
