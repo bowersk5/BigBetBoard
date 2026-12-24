@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftKings NFL lineups</title>
+<script>try { const t = localStorage.getItem("theme"); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch { document.documentElement.dataset.theme = "dark"; }</script>
+<link rel="stylesheet" href="styles.css">
+<style>
+  select { font: inherit; padding: .4rem; margin: 1rem 0; background: var(--surface-2); color: var(--text); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .6rem; border-bottom: 1px solid var(--border); }
+  td small { display: block; color: var(--text-dim); }
+</style>
+</head>
+<body>
+<main class="page-layout">
+  <a href="./">Back to picks</a>
+  <h1>DraftKings lineups</h1>
+  <select id="week" aria-label="NFL week"></select>
+  <p id="summary">Loading lineups…</p>
+  <div class="scroll"><table id="table"></table></div>
+  <p class="section-sub">Projections are season points per game, adjusted for weather and injuries. Check inactives before lock.</p>
+</main>
+<script type="module">
+const $ = (id) => document.querySelector(id);
+const esc = (v) => `${v}`.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const money = (n) => `$${n.toLocaleString("en-US")}`;
+function show(w) {
+  $("#summary").textContent = `${money(w.salary)} of $50,000 used, ${w.projection} projected points. Updated ${new Date(w.generatedAt).toLocaleString()}. ${w.warnings.join(" ")}`;
+  $("#table").innerHTML = "<tr><th>Slot</th><th>Player</th><th>Salary</th><th>Proj.</th></tr>" + w.lineup.map((p) => {
+    const wx = p.weather ? `${Math.round(p.weather.temp)}°F, ${Math.round(p.weather.wind)} mph wind, ${p.weather.precip}% precip` : "Indoors or no forecast";
+    return `<tr><td>${esc(p.slot)}</td><td>${esc(p.name)} ${p.injury ? `(${esc(p.injury)})` : ""}<small>${esc(p.team)}, ${esc(p.away)} at ${esc(p.home)}. ${esc(wx)}</small></td><td>${money(p.salary)}</td><td>${p.projection}</td></tr>`;
+  }).join("");
+}
+try {
+  const weeks = await (await fetch("data/lineups.json", { cache: "no-store" })).json();
+  if (!weeks.length) throw new Error("empty");
+  $("#week").innerHTML = weeks.map((w, i) => `<option value="${i}">Week ${esc(w.week)}</option>`).join("");
+  $("#week").addEventListener("change", (e) => show(weeks[e.target.value]));
+  show(weeks[0]);
+} catch {
+  $("#summary").textContent = "No lineup yet. Run npm run build:pages once DraftKings posts this week’s slate.";
+}
+</script>
+</body>
+</html>

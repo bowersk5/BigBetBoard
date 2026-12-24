@@ -15,6 +15,7 @@ export function patchSportPageHtml(rootHtml, config, sports) {
   return rootHtml
     .replace(/<title>Daily Expert NFL Board<\/title>/, `<title>Daily Expert ${label} Board</title>`)
     .replace(/Expert NFL Board/, `Expert ${label} Board`)
+    .replace(/href="lineups\.html"/, 'href="../lineups.html"')
     .replace(/href="styles\.css"/, `href="../styles.css"`)
     .replace(/src="app\.js"/, `src="../app.js"`)
     .replace(/href="https:\/\/www\.covers\.com\/picks\/nfl"/, `href="${sourceUrl}"`)

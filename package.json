@@ -4,7 +4,7 @@
   "description": "A zero-dependency dashboard that compares public betting picks across sources for NFL, NBA, NHL, college football, and college basketball.",
   "type": "module",
   "scripts": {
-    "build:pages": "node scripts/generateStaticData.js",
+    "build:pages": "node scripts/generateStaticData.js && node scripts/generateLineup.js",
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",

@@ -43,8 +43,22 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Restore lineup history
+        uses: actions/cache/restore@v4
+        with:
+          path: .tracking/lineups.json
+          key: lineups-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            lineups-${{ github.ref_name }}-
+
       - name: Generate daily picks
         run: npm run build:pages
+
+      - name: Save lineup history
+        uses: actions/cache/save@v4
+        with:
+          path: .tracking/lineups.json
+          key: lineups-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Save posting-time observations
         uses: actions/cache/save@v4

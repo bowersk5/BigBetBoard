@@ -6,6 +6,7 @@ npm-debug.log*
 public/data/picks.json
 public/data/consensus.json
 public/data/posting-times.json
+public/data/lineups.json
 public/data/ncaaf/
 public/data/ncaab/
 public/data/nba/
