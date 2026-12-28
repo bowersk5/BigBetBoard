@@ -1163,7 +1163,11 @@ function cleanSelectionLabel(value = "") {
     "Total Points",
     "Total Threes",
     "Total Steals",
-    "Total Blocks"
+    "Total Blocks",
+    "Receptions Made",
+    "Rushing Yards",
+    "Receiving Yards",
+    "Passing Yards"
   ].reduce((text, phrase) => {
     const repeated = new RegExp(`\\b${phrase}\\s+${phrase}\\b`, "gi");
     return text.replace(repeated, phrase);

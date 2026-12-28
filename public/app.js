@@ -263,14 +263,14 @@ function renderConsensus() {
       toggleBtn.type = "button";
       toggleBtn.className = "show-more-picks";
       toggleBtn.setAttribute("aria-expanded", "false");
-      toggleBtn.textContent = `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"} ↓`;
+      toggleBtn.textContent = `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"}`;
       toggleBtn.addEventListener("click", () => {
         const opening = extraWrap.hidden;
         extraWrap.hidden = !opening;
         toggleBtn.setAttribute("aria-expanded", String(opening));
         toggleBtn.textContent = opening
-          ? "Show fewer ↑"
-          : `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"} ↓`;
+          ? "Show fewer picks"
+          : `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"}`;
       });
 
       picksContainer.append(extraWrap, toggleBtn);
@@ -360,9 +360,20 @@ function groupPicksByGame(picks) {
   return [...gamesByMatchup.values()].flat();
 }
 
+function formatMarketLabel(market) {
+  const labels = {
+    "Player Props": "Props",
+    "Game Prop": "Game Prop",
+    "Moneyline": "Moneyline",
+    "Run Line": "Run Line"
+  };
+  return labels[market] || market;
+}
+
 function createPickRow(pick) {
   const row = document.createElement("section");
   const market = pick.market || "Other";
+  const marketLabel = formatMarketLabel(market);
   const count = pick.sourceCount || 0;
   const agreeTier = count >= 3 ? "top" : count >= 2 ? "high" : "single";
   const altCount = pick.altLines?.length || 0;
@@ -372,10 +383,12 @@ function createPickRow(pick) {
   row.setAttribute("data-agree", agreeTier);
   row.innerHTML = `
     <div class="pick-row-main">
-      <span class="badge badge--market">${escapeHtml(market)}</span>
+      <span class="badge badge--market" title="${escapeHtml(market)}">${escapeHtml(marketLabel)}</span>
       <h4 class="consensus-selection">${escapeHtml(pick.selection)}${altCount ? `<span class="alt-line-chip">+${altCount} alt</span>` : ""}</h4>
       <span class="agree-pill" data-agree="${agreeTier}">${escapeHtml(pick.agreement)}</span>
-      <button type="button" class="row-toggle" aria-expanded="false" aria-label="Show pick details">▾</button>
+      <button type="button" class="row-toggle" aria-expanded="false" aria-label="Show pick details">
+        <svg class="row-toggle__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
     </div>
     <div class="pick-row-details" hidden>
       <div class="consensus-meta">
@@ -404,7 +417,7 @@ function createPickRow(pick) {
     const opening = details.hidden;
     details.hidden = !opening;
     toggleBtn.setAttribute("aria-expanded", String(opening));
-    toggleBtn.textContent = opening ? "▴" : "▾";
+    toggleBtn.setAttribute("aria-label", opening ? "Hide pick details" : "Show pick details");
   });
 
   return row;
@@ -476,9 +489,18 @@ function renderSuggestedParlays() {
     <div class="suggested-parlays__grid">
       ${suggestions.map((suggestion) => `
         <article class="suggested-parlay">
-          <h4>${escapeHtml(suggestion.title)}</h4>
+          <div class="suggested-parlay__head">
+            <h4>${escapeHtml(suggestion.title)}</h4>
+            <span class="suggested-parlay__count">${escapeHtml(suggestion.size)} legs</span>
+          </div>
           <ol>${suggestion.picks.map((pick) => `
-            <li><strong>${escapeHtml(pick.selection)}</strong><span>${escapeHtml(pick.matchup)}</span></li>
+            <li>
+              <div class="suggested-parlay__leg">
+                <strong>${escapeHtml(pick.selection)}</strong>
+                <span class="suggested-parlay__matchup">${escapeHtml(pick.matchup)}</span>
+              </div>
+              <span class="suggested-parlay__agree" data-agree="${(pick.sourceCount || 0) >= 3 ? "top" : (pick.sourceCount || 0) >= 2 ? "high" : "single"}">${escapeHtml(pick.agreement)}</span>
+            </li>
           `).join("")}</ol>
         </article>
       `).join("")}
