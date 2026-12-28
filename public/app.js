@@ -14,9 +14,12 @@ const state = {
   sport: currentSport(),
   consensus: [],
   activeMarket: "",
+  consensusOnly: false,
   theme: currentTheme(),
   expiryTimer: null
 };
+
+const VISIBLE_PICKS_PER_CARD = 3;
 
 const STALE_THRESHOLD_HOURS = 10;
 const MAX_TIMEOUT_MS = 2_147_483_647;
@@ -160,23 +163,44 @@ function renderMarketFilters() {
     state.activeMarket = ALL_MARKETS;
   }
 
-  els.marketFilters.replaceChildren(...markets.map((market) => {
+  const marketButtons = markets.map((market) => {
     const button = document.createElement("button");
+    button.type = "button";
     button.className = "market-filter-btn";
     button.classList.toggle("is-active", state.activeMarket === market);
+    button.setAttribute("aria-pressed", String(state.activeMarket === market));
     button.dataset.market = market;
     button.textContent = market;
     return button;
-  }));
+  });
+
+  const consensusBtn = document.createElement("button");
+  consensusBtn.type = "button";
+  consensusBtn.className = "market-filter-btn consensus-only-btn";
+  consensusBtn.classList.toggle("is-active", state.consensusOnly);
+  consensusBtn.setAttribute("aria-pressed", String(state.consensusOnly));
+  consensusBtn.dataset.consensusOnly = "true";
+  consensusBtn.textContent = "Agreed (2+)";
+
+  els.marketFilters.replaceChildren(...marketButtons, consensusBtn);
 
   els.marketFilters.querySelectorAll("[data-market]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeMarket = btn.dataset.market;
       els.marketFilters.querySelectorAll("[data-market]").forEach((b) => {
-        b.classList.toggle("is-active", b.dataset.market === state.activeMarket);
+        const active = b.dataset.market === state.activeMarket;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
       });
       renderConsensus();
     });
+  });
+
+  consensusBtn.addEventListener("click", () => {
+    state.consensusOnly = !state.consensusOnly;
+    consensusBtn.classList.toggle("is-active", state.consensusOnly);
+    consensusBtn.setAttribute("aria-pressed", String(state.consensusOnly));
+    renderConsensus();
   });
 }
 
@@ -185,7 +209,8 @@ function renderMarketFilters() {
 function renderConsensus() {
   const visiblePicks = visibleConsensusPicks();
   const picks = sortByStartTime(visiblePicks.filter((p) => (
-    state.activeMarket === ALL_MARKETS || (p.market || "Other") === state.activeMarket
+    (state.activeMarket === ALL_MARKETS || (p.market || "Other") === state.activeMarket) &&
+    (!state.consensusOnly || (p.sourceCount || 0) >= 2)
   )));
 
   els.consensusList.innerHTML = "";
@@ -193,7 +218,9 @@ function renderConsensus() {
   scheduleNextExpiry();
 
   if (!picks.length) {
-    els.consensusList.innerHTML = '<div class="empty">No consensus picks available right now.</div>';
+    els.consensusList.innerHTML = state.consensusOnly
+      ? '<div class="empty">No 2+ source consensus picks match this filter right now.</div>'
+      : '<div class="empty">No consensus picks available right now.</div>';
     return;
   }
 
@@ -202,9 +229,13 @@ function renderConsensus() {
   games.forEach((game, i) => {
     const node = els.consensusTemplate.content.cloneNode(true);
     const card = node.querySelector(".consensus-card");
+    const orderedPicks = collapseNearDuplicatePicks(rankGamePicks(game.picks));
+    const topAgree = Math.max(...orderedPicks.map((p) => p.sourceCount || 0), 0);
+
     card.style.animationDelay = `${Math.min(i * 40, 480)}ms`;
-    card.setAttribute("data-market", state.activeMarket === ALL_MARKETS ? ALL_MARKETS : (game.picks[0].market || "Other"));
-    card.classList.toggle("has-multiple-picks", game.picks.length > 1);
+    card.setAttribute("data-market", state.activeMarket === ALL_MARKETS ? ALL_MARKETS : (orderedPicks[0].market || "Other"));
+    card.classList.toggle("has-multiple-picks", orderedPicks.length > 1);
+    card.classList.toggle("has-consensus", topAgree >= 2);
 
     node.querySelector(".matchup").textContent = game.matchup;
     const startTime = node.querySelector(".start-time");
@@ -213,13 +244,87 @@ function renderConsensus() {
       startTime.textContent = formattedStart ? `Starts ${formattedStart}` : "";
       startTime.hidden = !formattedStart;
     }
-    node.querySelector(".game-pick-total").textContent = `${game.picks.length} ${game.picks.length === 1 ? "pick" : "picks"}`;
+    const altCount = orderedPicks.reduce((sum, p) => sum + (p.altLines?.length || 0), 0);
+    node.querySelector(".game-pick-total").textContent = `${orderedPicks.length} ${orderedPicks.length === 1 ? "pick" : "picks"}${altCount ? ` · +${altCount} alt` : ""}`;
 
     const picksContainer = node.querySelector(".consensus-game-picks");
-    game.picks.forEach((pick) => picksContainer.append(createPickRow(pick)));
+    const primary = orderedPicks.slice(0, VISIBLE_PICKS_PER_CARD);
+    const overflow = orderedPicks.slice(VISIBLE_PICKS_PER_CARD);
+
+    primary.forEach((pick) => picksContainer.append(createPickRow(pick)));
+
+    if (overflow.length) {
+      const extraWrap = document.createElement("div");
+      extraWrap.className = "consensus-game-extra";
+      extraWrap.hidden = true;
+      overflow.forEach((pick) => extraWrap.append(createPickRow(pick)));
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "show-more-picks";
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.textContent = `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"} ↓`;
+      toggleBtn.addEventListener("click", () => {
+        const opening = extraWrap.hidden;
+        extraWrap.hidden = !opening;
+        toggleBtn.setAttribute("aria-expanded", String(opening));
+        toggleBtn.textContent = opening
+          ? "Show fewer ↑"
+          : `Show ${overflow.length} more ${overflow.length === 1 ? "pick" : "picks"} ↓`;
+      });
+
+      picksContainer.append(extraWrap, toggleBtn);
+    }
 
     els.consensusList.append(node);
   });
+}
+
+function rankGamePicks(picks) {
+  return [...picks].sort((a, b) =>
+    (b.sourceCount || 0) - (a.sourceCount || 0) ||
+    (b.confidence || 0) - (a.confidence || 0) ||
+    (b.pickCount || 0) - (a.pickCount || 0) ||
+    `${a.selection || ""}`.localeCompare(`${b.selection || ""}`)
+  );
+}
+
+/**
+ * Collapse near-duplicate alternate lines (e.g. "B.Corum Over 69.5 Rushing Yards"
+ * and "B.Corum Over 70.5 Rushing Yards") so cards stay scannable without losing
+ * the alternate numbers in the expandable details.
+ */
+function collapseNearDuplicatePicks(picks) {
+  const byGroup = new Map();
+  const result = [];
+
+  for (const pick of picks) {
+    const groupKey = nearDuplicateKey(pick);
+    if (!groupKey) {
+      result.push(pick);
+      continue;
+    }
+    const existing = byGroup.get(groupKey);
+    if (existing) {
+      existing.altLines = existing.altLines || [];
+      existing.altLines.push(`${pick.selection} (${pick.agreement})`);
+    } else {
+      const entry = { ...pick };
+      byGroup.set(groupKey, entry);
+      result.push(entry);
+    }
+  }
+
+  return result;
+}
+
+function nearDuplicateKey(pick) {
+  const market = pick.market || "";
+  if (market !== "Player Props") return "";
+  const sel = `${pick.selection || ""}`.trim().toLowerCase();
+  const match = sel.match(/^(.+?)\s+(over|under)\s+\d+(?:\.\d+)?\s+(.+)$/i);
+  if (!match) return "";
+  return `${market}|${match[1].trim()}|${match[2].toLowerCase()}|${match[3].trim()}`;
 }
 
 function groupPicksByGame(picks) {
@@ -258,22 +363,28 @@ function groupPicksByGame(picks) {
 function createPickRow(pick) {
   const row = document.createElement("section");
   const market = pick.market || "Other";
+  const count = pick.sourceCount || 0;
+  const agreeTier = count >= 3 ? "top" : count >= 2 ? "high" : "single";
+  const altCount = pick.altLines?.length || 0;
+
   row.className = "consensus-game-pick";
   row.setAttribute("data-market", market);
+  row.setAttribute("data-agree", agreeTier);
   row.innerHTML = `
-    <div class="consensus-card__header">
+    <div class="pick-row-main">
       <span class="badge badge--market">${escapeHtml(market)}</span>
-      <span class="consensus-agree"><span class="agree-num">${escapeHtml(pick.agreement)}</span><span class="agree-label">sources</span></span>
+      <h4 class="consensus-selection">${escapeHtml(pick.selection)}${altCount ? `<span class="alt-line-chip">+${altCount} alt</span>` : ""}</h4>
+      <span class="agree-pill" data-agree="${agreeTier}">${escapeHtml(pick.agreement)}</span>
+      <button type="button" class="row-toggle" aria-expanded="false" aria-label="Show pick details">▾</button>
     </div>
-    <h4 class="consensus-selection">${escapeHtml(pick.selection)}</h4>
-    <div class="consensus-meta">
-      <span class="consensus-sources">${escapeHtml(pick.sources.map((source) => source.name).join(" · "))}</span>
-      <span class="consensus-experts"><strong>${escapeHtml(pick.pickCount)}</strong> experts</span>
-    </div>
-    <p class="consensus-examples">${escapeHtml(sampleExamples(pick.examples))}</p>
-    <p class="full-analysis" hidden></p>
-    <div class="consensus-actions">
-      <button class="expand-analysis text-btn" hidden>Read analysis ↓</button>
+    <div class="pick-row-details" hidden>
+      <div class="consensus-meta">
+        <span class="consensus-sources">${escapeHtml((pick.sources || []).map((source) => source.name).join(" · "))}</span>
+        <span class="consensus-experts"><strong>${escapeHtml(pick.pickCount)}</strong> ${pick.pickCount === 1 ? "expert" : "experts"}</span>
+      </div>
+      <p class="consensus-examples">${escapeHtml(sampleExamples(pick.examples))}</p>
+      ${altCount ? `<p class="alt-lines-list">Alt lines: ${escapeHtml(pick.altLines.join(" · "))}</p>` : ""}
+      <p class="full-analysis" hidden></p>
     </div>`;
 
   const analyses = [...new Set(
@@ -281,17 +392,20 @@ function createPickRow(pick) {
       .map((example) => (example.analysis ? `${example.source ? `${example.source}: ` : ""}${example.analysis}` : ""))
       .filter(Boolean)
   )];
-  const expandBtn = row.querySelector(".expand-analysis");
   const fullBlock = row.querySelector(".full-analysis");
   if (analyses.length) {
     fullBlock.textContent = analyses.join("\n\n");
-    expandBtn.hidden = false;
-    expandBtn.addEventListener("click", () => {
-      const open = fullBlock.hidden === false;
-      fullBlock.hidden = open;
-      expandBtn.textContent = open ? "Read analysis ↓" : "Close ↑";
-    });
+    fullBlock.hidden = false;
   }
+
+  const toggleBtn = row.querySelector(".row-toggle");
+  const details = row.querySelector(".pick-row-details");
+  toggleBtn.addEventListener("click", () => {
+    const opening = details.hidden;
+    details.hidden = !opening;
+    toggleBtn.setAttribute("aria-expanded", String(opening));
+    toggleBtn.textContent = opening ? "▴" : "▾";
+  });
 
   return row;
 }

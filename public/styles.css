@@ -1652,10 +1652,14 @@ body {
 
 .consensus-card:hover,
 .pick-card:hover {
-  transform: scale(1.035);
+  transform: translateY(-2px);
   border-color: transparent;
   background: var(--surface);
-  box-shadow: 0 1rem 3rem var(--shadow-soft);
+  box-shadow: 0 0.75rem 2rem var(--shadow-soft);
+}
+
+.consensus-card.has-consensus::before {
+  background: var(--gold);
 }
 
 .consensus-card.in-parlay {
@@ -1707,11 +1711,16 @@ body {
 
 .consensus-game-picks {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.35rem;
+}
+
+.consensus-game-extra {
+  display: grid;
+  gap: 0.35rem;
 }
 
 .consensus-game-pick {
-  padding-top: 0.7rem;
+  padding: 0.5rem 0;
   border-top: 1px solid var(--border);
 }
 
@@ -1720,18 +1729,130 @@ body {
   border-top: 0;
 }
 
-.consensus-game-pick .consensus-card__header {
-  margin-bottom: 0.55rem;
+.pick-row-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.consensus-game-pick .badge--market {
+  font-size: 0.62rem;
+  padding: 0.18rem 0.45rem;
 }
 
 .consensus-game-pick .consensus-selection {
-  margin-bottom: 0.4rem;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.alt-line-chip {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.agree-pill {
+  padding: 0.18rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agree-pill[data-agree="high"] {
+  border-color: var(--gold-border);
+  background: var(--gold-dim);
+  color: var(--gold);
+}
+
+.agree-pill[data-agree="top"] {
+  border-color: transparent;
+  background: var(--gold);
+  color: #ffffff;
+}
+
+.row-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.row-toggle:hover {
+  color: var(--text);
+  background: var(--surface-3);
+  border-color: var(--border);
+}
+
+.pick-row-details {
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.alt-lines-list {
+  margin: 0.4rem 0 0;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.show-more-picks {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px dashed var(--border-2);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.show-more-picks:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.consensus-only-btn {
+  margin-left: auto;
 }
 
 .consensus-game-pick .consensus-meta {
   margin-top: 0;
+  padding-top: 0;
 }
 
 .consensus-card__header { margin-bottom: 1rem; }

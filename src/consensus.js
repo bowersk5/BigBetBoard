@@ -1073,6 +1073,11 @@ function normalizeSelection(raw) {
     return { key: label.toLowerCase(), label };
   }
 
+  if (raw.market === "Player Props") {
+    const label = canonicalizePlayerProp(stripTrailingOdds(selection));
+    return { key: label.toLowerCase(), label };
+  }
+
   const label = cleanSelectionLabel(stripTrailingOdds(selection));
   return { key: label.toLowerCase(), label };
 }
@@ -1120,8 +1125,33 @@ function cleanText(value = "") {
 
 function stripTrailingOdds(value = "") {
   return value
+    .replace(/\s*\(live\)\s*$/i, "")
     .replace(/\s*\([+-]?\d+\)\s*$/, "")
     .replace(/\s*[+-]\d+\s*$/, "")
+    .trim();
+}
+
+function canonicalizePlayerProp(value = "") {
+  return cleanSelectionLabel(value)
+    .replace(/\b([ou])(\d+(?:\.\d+)?)\b/gi, (_, dir, num) => `${dir.toLowerCase() === "o" ? "Over" : "Under"} ${num}`)
+    .replace(/\banytime td scorer yes\b/gi, "Anytime Touchdown")
+    .replace(/\banytime td scorer\b/gi, "Anytime Touchdown")
+    .replace(/\banytime td\b/gi, "Anytime Touchdown")
+    .replace(/\bscore a touchdown\s*\(yes(?::\s*[+-]?\d+)?\)/gi, "Anytime Touchdown")
+    .replace(/\bpass(?:ing)?\s+yds\b/gi, "Passing Yards")
+    .replace(/\brush(?:ing)?\s+yds\b/gi, "Rushing Yards")
+    .replace(/\brec(?:eiving)?\s+yds\b/gi, "Receiving Yards")
+    .replace(/\bpass(?:ing)?\s+tds?\b/gi, "Passing Touchdowns")
+    .replace(/\brush(?:ing)?\s+tds?\b/gi, "Rushing Touchdowns")
+    .replace(/\brec(?:eiving)?\s+tds?\b/gi, "Receiving Touchdowns")
+    .replace(/\bpass(?:ing)?\s+comp\b/gi, "Passing Completions")
+    .replace(/\brecs\b/gi, "Receptions")
+    .replace(/\bpts\s*\+\s*rebs?\s*\+\s*ast\b/gi, "PRA")
+    .replace(/\bpts\b/gi, "Points")
+    .replace(/\brebs?\b/gi, "Rebounds")
+    .replace(/\bast\b/gi, "Assists")
+    .replace(/\bsog\b/gi, "Shots on Goal")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
