@@ -1,6 +1,6 @@
 import { parseCoversPicks } from "./coversParser.js";
 import { decodeEntities, fetchHtml } from "./utils.js";
-import { startTimeMillis } from "../public/timeUtils.js";
+import { MATCH_TIME_TOLERANCE_MS, startTimeMillis } from "../public/timeUtils.js";
 
 export const sports = {
   nfl: {
@@ -166,7 +166,18 @@ const sportTeamNameAliases = {
 };
 
 const nbaTeamNamePatterns = sportTeamNameAliases.nba.map(([name]) => new RegExp(`\\b${name}\\b`));
-const CONSENSUS_TIME_TOLERANCE_MS = 60 * 60 * 1000;
+const sportTeamNamePatterns = Object.fromEntries(
+  Object.entries(sportTeamNameAliases).map(([sport, entries]) => [
+    sport,
+    [...entries]
+      .sort((a, b) => b[0].length - a[0].length)
+      .map(([name, abbr]) => [new RegExp(`\\b${name}\\b`), abbr])
+  ])
+);
+const teamNamePatterns = [...teamNameAliases]
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([name, abbr]) => [new RegExp(`\\b${name}\\b`), abbr]);
+const CONSENSUS_TIME_TOLERANCE_MS = MATCH_TIME_TOLERANCE_MS;
 
 export async function fetchConsensus({ sport = defaultSport, coversHtml } = {}) {
   const config = sportConfig(sport);
@@ -321,11 +332,11 @@ export function sportConfig(sport = defaultSport) {
 }
 
 function isRecent(made = "") {
-  const minuteMatch = made.match(/^(\d+)\s+minutes?\s+ago/i);
-  if (minuteMatch) return Number(minuteMatch[1]) <= 240;
-  const hourMatch = made.match(/^(\d+)\s+hours?\s+ago/i);
-  if (hourMatch && Number(hourMatch[1]) <= 4) return true;
-  return false;
+  const match = `${made}`.trim().match(/^(?:released\/revised\s+|about\s+)?(?:(\d+)|an?)\s+(minute(?:\(s\)|s)?|hour(?:\(s\)|s)?)\s+ago$/i);
+  if (!match) return false;
+  const amount = Number(match[1] || 1);
+  const isHour = /^hour/i.test(match[2]);
+  return isHour ? amount <= 4 : amount <= 240;
 }
 
 async function fetchSource(source, config) {
@@ -983,6 +994,7 @@ function normalizeMarket(market = "", selection = "", type = "", sport = "") {
   if (/\b(?:f5|first\s*5(?:\s+innings?)?)\s*[+-]\d/.test(value)) return "Spread";
   if (/\b(?:run line|spread|puck line)\b/.test(value)) return "Spread";
   if (isPlayerProp(market, selection, type, sport)) return "Player Props";
+  if (/^total$/i.test(cleanText(market))) return "Total";
   if (/\b(?:prop|custom)\b/.test(value) ||
       /\btotal (?:points|rebounds|assists|threes|steals|blocks|turnovers|bases|hits|strikeouts|saves)\b|\bpoints scored\b/i.test(value) ||
       /\b(?:to hit|hits|rbi|home runs|earned runs|strikeouts|ks|points|rebounds|assists|goals|shots|saves|anytime goal)\b/i.test(value)) {
@@ -991,7 +1003,7 @@ function normalizeMarket(market = "", selection = "", type = "", sport = "") {
   if (/\b(?:total|over|under)\b/.test(value)) return "Total";
   // Match bare point spreads such as "New York Giants +6.5" or "DET -3".
   // Restrict to 1–2 digit lines so American odds like "-115" stay out.
-  if (/(?:^|\s)[+-]\d{1,2}(?:\.\d+)?(?=\s|$|\()/.test(selectionText)) return "Spread";
+  if (/(?:^|\s)[+-]\d{1,2}(?:\.\d+)?(?=\s|$|\(|[,;:])/.test(selectionText)) return "Spread";
   return cleanText(market) || "Other";
 }
 
@@ -1005,25 +1017,28 @@ function isPlayerProp(market = "", selection = "", type = "", sport = "") {
 
   const marketText = cleanText(`${market} ${type}`).toLowerCase();
   const selectionText = cleanText(selection);
+  const lowerSelection = selectionText.toLowerCase();
+  const isTeamOrPeriodTotal = /\b(?:team total|game total|first half|second half|1st half|2nd half|first period|second period|third period|first quarter)\b/i.test(`${marketText} ${lowerSelection}`);
+  const teamPatterns = sportTeamNamePatterns[sport] || nbaTeamNamePatterns;
+  const mentionsTeamName = sport === "nba" || sport === "nhl" || sport === "nfl"
+    ? teamPatterns.some(([pattern]) => pattern.test(lowerSelection))
+    : false;
+  if (isTeamOrPeriodTotal || mentionsTeamName) return false;
+
   const playerStat = sport === "mlb"
     ? /\b(?:home runs?|hits?(?: allowed)?|total bases|runs(?: scored)?|runs batted in|rbi|stolen bases?|pitcher strikeouts?|strikeouts?|outs recorded|earned runs? allowed|walks(?: allowed)?|singles|doubles|triples)\b/i
     : sport === "nfl"
       ? /\b(?:pass(?:ing)?\s+(?:yds|yards|tds?|touchdowns?|att|attempts?|comp|completions?)|rush(?:ing)?\s+(?:yds|yards|tds?|touchdowns?|att|attempts?)|rec(?:eiving)?\s+(?:yds|yards|tds?|touchdowns?)|recs?|receptions?|pass\s*\+\s*rush|rush\s*\+\s*rec|tackles?(?:\s*\+\s*ast)?|sacks?|anytime\s+(?:td|touchdown)(?:\s+scorer)?|(?:first|last)\s+(?:td|touchdown)(?:\s+scorer)?|interceptions?(?:\s+thrown)?|longest\s+(?:pass|rush|reception)|kicking\s+points)\b/i
       : sport === "nba"
-        ? /\b(?:pts|points?|total points|rebs?|rebounds?|total rebounds|ast|assists?|total assists|threes?|three-pointers?|3-pointers?|3pm|stl|steals?|blk|blocks?|tov|turnovers?|pts\s*\+\s*rebs?\s*\+\s*ast|pra|double[- ]double|triple[- ]double)\b/i
-        : /\b(?:goals?|ast|assists?|pts|points?|sog|shots?(?: on goal)?|saves?|power play points?|blocked shots?|hits?|faceoffs? won|penalty minutes)\b/i;
+        ? /\b(?:pts|points?|total points|rebs?|rebounds?|total rebounds|ast|assists?|total assists|threes?|three-pointers?|3-pointers?|3pm|3ptm?|stl|steals?|blk|blocks?|tov|turnovers?|pts\s*\+\s*rebs?\s*\+\s*ast|pra|double[- ]double|triple[- ]double)\b/i
+        : /\b(?:goals?|ast|assists?|pts|points?|sog|shots?(?: on goal)?|saves?|power play points?|blocked shots?|hits?|faceoffs? won|penalty minutes|pim)\b/i;
 
   if (playerStat.test(marketText)) return true;
-  const hasPlayerName = (text) => /\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/.test(text) || /\b[A-Z]\.\s?[A-Z][a-zA-Z'-]+\b/.test(text);
-  if (sport === "nba") {
-    // Game totals such as "Lakers Over 220.5 Total Points" or "Over 224.5 Total Points"
-    // contain stat words, but they are not player props.
-    const lower = selectionText.toLowerCase();
-    if (nbaTeamNamePatterns.some((pattern) => pattern.test(lower))) return false;
-    const nameText = selectionText.replace(/\b(?:total|team|scored|pts|points?|rebs?|rebounds?|ast|assists?|threes?|steals?|blocks?|turnovers?)\b/gi, " ");
-    return playerStat.test(selectionText) && hasPlayerName(nameText);
-  }
-  return playerStat.test(selectionText) && hasPlayerName(selectionText);
+  const hasPlayerName = (text) =>
+    /\b(?:[A-Z][a-zA-Z'-]+|[A-Z]{2})\s+[A-Z][a-zA-Z'-]+\b/.test(text) ||
+    /\b[A-Z]\.\s?[A-Z][a-zA-Z'-]+\b/.test(text);
+  const nameText = selectionText.replace(/\b(?:total|team|scored|over|under|pts|points?|rebs?|rebounds?|ast|assists?|goals?|shots?|saves?|threes?|steals?|blocks?|turnovers?|passing|rushing|receiving|yards|touchdowns?|first|second|third|fourth|half|quarter|period|inning)\b/gi, " ");
+  return playerStat.test(selectionText) && hasPlayerName(nameText);
 }
 
 function normalizeSelection(raw) {
@@ -1038,7 +1053,8 @@ function normalizeSelection(raw) {
 
   if (raw.market === "Spread") {
     const side = sideFromSelection(selection, raw.type, raw.away, raw.home, raw.sport);
-    const line = signedLine(selection.match(/([+-]\d+(?:\.\d+)?)/)?.[1] || raw.line);
+    const spreadMatch = selection.match(/(?:^|\s)([+-]\d{1,2}(?:\.\d+)?)(?=\s|$|\(|[,;:])/);
+    const line = signedLine(spreadMatch?.[1] || raw.line || selection.match(/([+-]\d+(?:\.\d+)?)/)?.[1]);
     if (!side || !line) return null;
     return { key: `${side} ${line}`, label: `${side} ${line}` };
   }
@@ -1047,7 +1063,7 @@ function normalizeSelection(raw) {
     const direction = /\b(?:under|u)(?=\s*\d)/i.test(selection)
       ? "Under"
       : /\b(?:over|o)(?=\s*\d)/i.test(selection) ? "Over" : "";
-    const line = lineNumber(selection.match(/(?:over|under|[ou])\s*(\d+(?:\.\d+)?)/i)?.[1] || raw.line);
+    const line = lineNumber(selection.match(/\b(?:over|under|[ou])\s*(\d+(?:\.\d+)?)/i)?.[1] || raw.line);
     if (!direction || !line) return null;
     return { key: `${direction} ${line}`, label: `${direction} ${line}` };
   }
@@ -1066,10 +1082,12 @@ function sideFromSelection(selection, type = "", away, home, sport = "") {
   if (typeValue.includes("home")) return home;
   if (typeValue.includes("away")) return away;
   if (/\bdraw\b/i.test(selection)) return "DRAW";
-  const explicit = selection.match(/\b([A-Z]{2,4})\b/)?.[1];
-  const normalized = normalizeTeamAbbr(explicit, sport);
-  if ([away, home].includes(normalized)) return normalized;
-  return teamFromName(selection, sport);
+  for (const match of selection.matchAll(/\b([A-Z]{2,4})\b/g)) {
+    const normalized = normalizeTeamAbbr(match[1], sport);
+    if ([away, home].includes(normalized)) return normalized;
+  }
+  const fromName = teamFromName(selection, sport);
+  return fromName ? normalizeTeamAbbr(fromName, sport) : "";
 }
 
 function normalizeMatchup(matchup = "", away, home, sport = "") {
@@ -1089,9 +1107,10 @@ function normalizeTeamAbbr(value = "", sport = "") {
 
 function teamFromName(value = "", sport = "") {
   const lower = value.toLowerCase();
-  const sportFound = sportTeamNameAliases[sport]?.find(([name]) => lower.includes(name));
+  const sportFound = sportTeamNamePatterns[sport]?.find(([pattern]) => pattern.test(lower));
   if (sportFound) return sportFound[1];
-  const found = teamNameAliases.find(([name]) => lower.includes(name));
+  if (sport === "ncaaf" || sport === "ncaab") return "";
+  const found = teamNamePatterns.find(([pattern]) => pattern.test(lower));
   return found ? found[1] : "";
 }
 
@@ -1101,7 +1120,7 @@ function cleanText(value = "") {
 
 function stripTrailingOdds(value = "") {
   return value
-    .replace(/\s*\([+-]\d+\)\s*$/, "")
+    .replace(/\s*\([+-]?\d+\)\s*$/, "")
     .replace(/\s*[+-]\d+\s*$/, "")
     .trim();
 }

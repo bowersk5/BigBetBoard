@@ -1,4 +1,4 @@
-import { startTimeMillis as parseStartTimeMillis } from "./timeUtils.js";
+import { MATCH_TIME_TOLERANCE_MS, startTimeMillis as parseStartTimeMillis } from "./timeUtils.js";
 
 const sports = {
   nfl: { label: "NFL", sourceUrl: "https://www.covers.com/picks/nfl" },
@@ -109,8 +109,16 @@ async function loadConsensus(refresh = false) {
 
     els.consensusIntro.textContent = consensusSummary(consensusData);
   } catch (error) {
+    if (state.expiryTimer) {
+      clearTimeout(state.expiryTimer);
+      state.expiryTimer = null;
+    }
     state.consensus = [];
     els.pickCount.textContent = "0";
+    els.gameCount.textContent = "—";
+    els.fetchedAt.textContent = "—";
+    els.consensusIntro.textContent = "";
+    if (els.staleWarning) els.staleWarning.hidden = true;
     els.marketFilters?.replaceChildren();
     if (els.suggestedParlays) els.suggestedParlays.innerHTML = "";
     els.consensusList.innerHTML = `<div class="empty">Could not compare picks — ${escapeHtml(error.message)}</div>`;
@@ -122,9 +130,13 @@ async function loadConsensus(refresh = false) {
 // Show a warning when the generated data is old.
 
 function checkStale(generatedAt) {
-  if (!generatedAt || !els.staleWarning) return;
+  if (!els.staleWarning) return;
+  if (!generatedAt) {
+    els.staleWarning.hidden = true;
+    return;
+  }
   const ageHours = (Date.now() - new Date(generatedAt).getTime()) / 3_600_000;
-  els.staleWarning.hidden = ageHours <= STALE_THRESHOLD_HOURS;
+  els.staleWarning.hidden = !Number.isFinite(ageHours) || ageHours <= STALE_THRESHOLD_HOURS;
 }
 
 // Build the market filter buttons from the available picks.
@@ -212,7 +224,7 @@ function renderConsensus() {
 
 function groupPicksByGame(picks) {
   const gamesByMatchup = new Map();
-  const toleranceMs = 2 * 60 * 60 * 1000;
+  const toleranceMs = MATCH_TIME_TOLERANCE_MS;
 
   picks.forEach((pick) => {
     const matchup = pick.matchup || "Matchup unavailable";
@@ -381,8 +393,13 @@ function staticConsensusUrl(cacheBust = "") {
 function siteRoot() {
   const { protocol, host, pathname } = window.location;
   const parts = pathname.split("/").filter(Boolean);
-  const rootParts = parts.filter((p) => !sportSlugs.has(p));
-  const rootPath = rootParts.length ? `/${rootParts.join("/")}/` : "/";
+  if (parts.length && /\.html$/i.test(parts[parts.length - 1])) {
+    parts.pop();
+  }
+  if (parts.length && sportSlugs.has(parts[parts.length - 1])) {
+    parts.pop();
+  }
+  const rootPath = parts.length ? `/${parts.join("/")}/` : "/";
   return `${protocol}//${host}${rootPath}`;
 }
 
@@ -414,12 +431,14 @@ function sampleExamples(examples = []) {
 
 function formatDate(value) {
   if (!value) return "Unknown";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Unknown";
   return new Intl.DateTimeFormat(undefined, {
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit"
-  }).format(new Date(value));
+  }).format(date);
 }
 
 function formatStartTime(value) {

@@ -17,6 +17,7 @@ const DISPLAY_TIME_PATTERN =
   /(?:[A-Za-z]{3,9},\s*)?([A-Za-z]{3,9})\s+(\d{1,2})\s*•?\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*ET/i;
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 const SIX_MONTHS_MS = 183 * 24 * 60 * 60 * 1000;
+export const MATCH_TIME_TOLERANCE_MS = 60 * 60 * 1000;
 
 export function monthIndexFromName(monthName) {
   return MONTHS.indexOf(`${monthName}`.slice(0, 3).toLowerCase());

@@ -1159,17 +1159,21 @@ body.parlay-open {
 }
 
 .pick-card[data-market="Moneyline"] .badge--market,
-.consensus-card[data-market="Moneyline"] .badge--market {
+.consensus-card[data-market="Moneyline"] .badge--market,
+.consensus-game-pick[data-market="Moneyline"] .badge--market {
   color: var(--ml); background: var(--ml-dim); border-color: var(--ml-border);
 }
 .pick-card[data-market="Total"] .badge--market,
-.consensus-card[data-market="Total"] .badge--market {
+.consensus-card[data-market="Total"] .badge--market,
+.consensus-game-pick[data-market="Total"] .badge--market {
   color: var(--total); background: var(--total-dim); border-color: var(--total-border);
 }
 .pick-card[data-market="Run Line"] .badge--market,
 .pick-card[data-market="Spread"] .badge--market,
 .consensus-card[data-market="Run Line"] .badge--market,
-.consensus-card[data-market="Spread"] .badge--market {
+.consensus-card[data-market="Spread"] .badge--market,
+.consensus-game-pick[data-market="Run Line"] .badge--market,
+.consensus-game-pick[data-market="Spread"] .badge--market {
   color: var(--rl); background: var(--rl-dim); border-color: var(--rl-border);
 }
 .pick-card[data-market="Prop"] .badge--market,
@@ -1177,7 +1181,10 @@ body.parlay-open {
 .pick-card[data-market="Game Prop"] .badge--market,
 .consensus-card[data-market="Prop"] .badge--market,
 .consensus-card[data-market="Player Props"] .badge--market,
-.consensus-card[data-market="Game Prop"] .badge--market {
+.consensus-card[data-market="Game Prop"] .badge--market,
+.consensus-game-pick[data-market="Prop"] .badge--market,
+.consensus-game-pick[data-market="Player Props"] .badge--market,
+.consensus-game-pick[data-market="Game Prop"] .badge--market {
   color: var(--prop); background: var(--prop-dim); border-color: var(--prop-border);
 }
 
@@ -1478,6 +1485,11 @@ body {
   color: #ffffff;
   background: #276b60;
   box-shadow: none;
+}
+
+:root[data-theme="dark"] .btn-primary {
+  color: #202024;
+  background: var(--text-muted);
 }
 
 .btn-primary:hover {
