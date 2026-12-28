@@ -7,15 +7,15 @@ The production site is generated into `public/` and deployed through GitHub Page
 ## Features
 
 - Separate NFL, NBA, NHL, college-football, and college-basketball pages.
-- One card per game, with its distinct picks and source agreement listed inside the card.
-- An **All** view plus market filters for Moneyline, Total, Spread, Player Props, and Prop when those markets are available. NFL, NBA, and NHL player props have their own view.
+- One compact horizontal card per game, with its distinct picks ranked by source agreement (top 3 shown by default, expandable to view the rest) and near-duplicate alternate player-prop lines collapsed (`+N alt`).
+- An **All** view plus market filters for Moneyline, Total, Spread, Player Props, and Prop when those markets are available, alongside an **Agreed (2+)** toggle to show only multi-source picks. NFL, NBA, and NHL player props have their own view.
 - Game start times when supplied by a source.
 - Source agreement, expert counts, odds samples, and expandable analysis.
 - Suggested two and three pick parlays based on source agreement across different games.
 - Light and dark themes saved in local storage.
 - A stale-data warning after generated data is more than 10 hours old.
 
-The **All** view opens automatically and shows every upcoming pick with a known start time grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together. If sources report start times within two hours of each other for the same matchup, their picks appear in the same card; games farther apart remain separate for doubleheaders. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
+The **All** view opens automatically and shows every upcoming pick with a known start time grouped into one card per game. Market filters show only picks from the selected market while keeping picks for each game together, and **Agreed (2+)** hides single-source picks. If sources report start times within one hour of each other for the same matchup, their picks are merged and grouped together; games farther apart remain separate for doubleheaders. Source-pick totals in `consensus.json` describe the ingestion pool, not the number of cards displayed at once.
 
 Suggested parlays show a two-pick and three-pick option when enough games are available. They select one pick per game, favoring source agreement first, followed by consensus confidence and expert-pick count.
 
@@ -145,13 +145,13 @@ Every source pick is normalized to a shared shape containing:
 - analysis
 - source
 
-Normalized picks sharing the same event, market, and selection become one consensus entry. The event key includes the parsed start time to preserve doubleheaders. The browser then groups those consensus entries into game cards by matchup, combining start times within two hours. Confidence ranking favors:
+Normalized picks sharing the same event, market, and selection become one consensus entry. Trailing `(Live)` tags are stripped and common player-prop abbreviations are canonicalized so cross-source picks merge cleanly. Both the server and browser match timed picks within one hour (via the shared `MATCH_TIME_TOLERANCE_MS` constant in `public/timeUtils.js`) to preserve doubleheaders. Confidence ranking favors:
 
 1. Agreement across unique sources.
 2. Agreement across unique experts.
 3. A small recency bonus for picks published within four hours.
 
-The UI displays all upcoming consensus entries in the selected market (or every market in **All**), ordered by game start time. Picks are removed after their start time passes. Suggested parlays are chosen from upcoming entries across all markets and use at most one pick from each displayed game.
+The UI displays all upcoming consensus entries in the selected market (or every market in **All**), ordered by game start time. Each game card shows its top 3 picks by agreement (with a toggle for any remaining picks) and collapses near-duplicate alternate player-prop lines under `+N alt`. Picks are removed after their start time passes. Suggested parlays are chosen from upcoming entries across all markets and use at most one pick from each displayed game.
 
 ## Generated Data
 
