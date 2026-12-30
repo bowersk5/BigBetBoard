@@ -327,6 +327,7 @@ function parsePickCards(cardHtml, game) {
 }
 
 function parsePickCard(block, game) {
+  const maxSelectionLength = 240;
   const market = decodeEntities(block.match(/data-pick-types="([^"]+)"/i)?.[1] || "").trim();
   const lines = htmlToLines(block);
   const bestOddsIndex = lines.findIndex((line) => line === "Best Odds");
@@ -342,6 +343,12 @@ function parsePickCard(block, game) {
   const analyst = readAuthor(block);
   const analysis = readCardAnalysis(block);
   const selection = selectionLines.join(" ").trim();
+
+  // A Covers markup change can make the card boundary include article and
+  // recommendation copy. Do not publish that whole page fragment as a pick.
+  if (selection.length > maxSelectionLength) {
+    return null;
+  }
 
   if (!market || (!selection && !analysis)) {
     return null;

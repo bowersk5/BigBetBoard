@@ -149,6 +149,27 @@ test("parses Covers <article class=\"picks-card\"> markup", () => {
   assert.equal(result.picks[0].odds, "-135");
 });
 
+test("drops Covers pick cards when unrelated page text leaks into the selection", () => {
+  const leakedText = "3 LEG PARLAY WAS +6.5 J.K. Dobbins Score a Touchdown (Yes) Anytime Touchdown Antonio Williams over 48.5 Receiving Yards. " +
+    "Pick made: 9 hours ago Jason Logan Senior Betting Analyst Analysis Washington is playing for its postseason life. " +
+    "Jaguars enter Week 17 with a long list of injuries. " + "Consensus Picks About Consensus Picks More Consensus Picks ".repeat(12);
+  const html = `
+    <article id="379916" class="picks-card mb-3">
+      <div class="picks-card-header"><img src="/images/nfl/was.svg" /><img src="/images/nfl/jax.svg" /><span>Sat, Jan 2 • 4:30 PM ET</span></div>
+      <div id="7b9ad9c1-3c04-4756-bf41-ff08b3d12b19" data-pick data-pick-types="Parlay" class="pick-cards-expert-component">
+        <div>${leakedText}</div>
+        <div>Best Odds</div><div>+300</div>
+        <div>Pick made: 9 hours ago</div>
+        <div class="profile-card"><a href="/author/jason">Jason Logan</a> Betting Analyst</div>
+      </div>
+    </article>
+  `;
+
+  const result = parseCoversPicks(html, { sport: "nfl" });
+  assert.equal(result.counts.parsedPicks, 0);
+  assert.equal(result.picks.length, 0);
+});
+
 test("keeps expanded doubleheader matchup pages attached to the matching game URL", () => {
   const makeCard = (id, time, pickText) => `
     <article id="${id}" class="picks-card mb-3">
