@@ -25,15 +25,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
       - name: Restore posting-time observations
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .tracking/posting-times.json
           key: posting-times-${{ github.ref_name }}-${{ github.run_id }}
@@ -44,7 +44,7 @@ jobs:
         run: npm test
 
       - name: Restore lineup history
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: .tracking/lineups.json
           key: lineups-${{ github.ref_name }}-${{ github.run_id }}
@@ -55,22 +55,22 @@ jobs:
         run: npm run build:pages
 
       - name: Save lineup history
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .tracking/lineups.json
           key: lineups-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Save posting-time observations
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: .tracking/posting-times.json
           key: posting-times-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
@@ -83,4 +83,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
